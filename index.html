@@ -1,205 +1,236 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Timo Knoepfli - Data Analyst</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timo Knoepfli — International Affairs &amp; Data Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4XYJ4VN31Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4XYJ4VN31Q');
+  </script>
+</head>
+<body>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XYJ4VN31Q"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Timo Knoepfli</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="files/Timo-Knoepfli-Resume.pdf" download="Timo Knoepfli Resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  gtag('config', 'G-4XYJ4VN31Q');
-</script>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="measure">
+          <p class="eyebrow">Zurich, Switzerland · International Affairs &amp; Data Analysis</p>
+          <h1>Making complex global data legible for strategic decisions.</h1>
+          <p class="hero__lead">
+            I combine years of international affairs experience at the United Nations with hands-on data analysis in Python, SQL, and interactive web visualization—turning inconsistent cross-country datasets into clear, reproducible evidence.
+          </p>
+          <div class="hero__actions">
+            <a href="#work">Selected work ↓</a>
+            <a href="files/Timo-Knoepfli-Resume.pdf" download="Timo Knoepfli Resume">Download Resume (PDF)</a>
+            <a href="co2_consumption_v2.html" class="btn-primary">Read 2026 CO₂ Rebuild →</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-	<body class="is-preload">
+    <!-- Selected Work -->
+    <section id="work" class="section-band">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="eyebrow" style="margin: 0;">Selected Work</h2>
+          <span class="mono-meta">03 Case Studies</span>
+        </div>
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#one">About me</a></li>
-							<li><a href="#two">Portfolio</a></li>
-							<li><a href="#three">Get in touch</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
+        <!-- 01 Featured -->
+        <article class="work-featured">
+          <div>
+            <p class="eyebrow eyebrow--accent">01 / Featured · 2026 Rebuild</p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-top: 0;">
+              Can Societies Live Well Within Planetary Limits?
+            </h3>
+            <p>
+              A full 2026 rebuild of my CO₂ and human development study across 115 countries with paired consumption-based emissions and IHDI (up from 74 in v1 via ISO-3 joins). Tracks post-Paris decoupling trajectories past the 2020 COVID dip, exposes within-country carbon inequality via WID percentiles, and compares UNDP PHDI and SDI 2.0.
+            </p>
+            <p class="mono-meta">
+              Python · Native SVG · OWID · UNDP HDR 2026 · WID · SDI 2.0
+            </p>
+            <div class="work-links">
+              <a href="co2_consumption_v2.html"><strong>Read v2 case study →</strong></a>
+              <a href="co2_consumption.html" class="mono-meta">Archived v1 (Tableau 1990–2020)</a>
+            </div>
+          </div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+          <a href="co2_consumption_v2.html" class="preview-card" aria-label="Open CO2 Consumption v2 interactive case study">
+            <div class="preview-card__bar">
+              <span>CO₂/cap vs. IHDI (115 countries)</span>
+              <span style="color: var(--accent);">Interactive →</span>
+            </div>
+            <svg viewBox="0 0 320 175" role="img" aria-label="Preview scatter of consumption CO2 vs IHDI">
+              <rect x="195" y="108" width="110" height="44" fill="#1b5e63" fill-opacity="0.08" />
+              <line x1="34" y1="30" x2="305" y2="30" stroke="#e4e0d8" stroke-dasharray="2,2" />
+              <line x1="34" y1="70" x2="305" y2="70" stroke="#e4e0d8" stroke-dasharray="2,2" />
+              <line x1="34" y1="110" x2="305" y2="110" stroke="#e4e0d8" stroke-dasharray="2,2" />
+              <line x1="34" y1="152" x2="305" y2="152" stroke="#1a1d21" stroke-width="0.9" />
+              <line x1="195" y1="14" x2="195" y2="152" stroke="#1b5e63" stroke-width="1" stroke-dasharray="3,2" />
+              <circle cx="78" cy="145" r="3.2" fill="#6b7f5e" opacity="0.85" />
+              <circle cx="132" cy="134" r="3.5" fill="#4e6e81" opacity="0.85" />
+              <circle cx="164" cy="126" r="3.8" fill="#c98a2c" opacity="0.85" />
+              <circle cx="182" cy="96" r="4.2" fill="#4e6e81" opacity="0.85" />
+              <circle cx="214" cy="136" r="4.5" fill="#1b5e63" />
+              <circle cx="206" cy="131" r="4.2" fill="#4e6e81" />
+              <circle cx="220" cy="126" r="4.5" fill="#c98a2c" />
+              <circle cx="268" cy="86" r="4.5" fill="#1b5e63" />
+              <circle cx="282" cy="60" r="4.5" fill="#1b5e63" />
+              <circle cx="252" cy="36" r="5" fill="#b84a27" />
+              <circle cx="285" cy="46" r="4.5" fill="#b84a27" />
+              <text x="202" y="147" font-size="11" fill="#1b5e63" font-family="IBM Plex Mono, monospace">IHDI ≥ 0.70</text>
+              <text x="247" y="29" font-size="11" fill="#b84a27" font-family="IBM Plex Sans, sans-serif">USA</text>
+              <text x="227" y="124" font-size="11" fill="#1a1d21" font-family="IBM Plex Sans, sans-serif">URY</text>
+              <text x="34" y="168" font-size="11" fill="#5c6168" font-family="IBM Plex Mono, monospace">IHDI 0.3 → 0.9</text>
+            </svg>
+          </a>
+        </article>
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Timo Knoepfli</h1>
-							<p>International Affairs | Data Analysis</p>
-							<ul class="actions">
-								<li><a href="#one" class="button scrolly">Learn more</a></li>
-								<li><a href="files/Timo-Knoepfli-Resume.pdf" download="Timo Knoepfli Resume" class="button icon solid fa-download">Download Resume</a></li>
-							</ul>
-						</div>
-					</section>
+        <!-- 02 Gym -->
+        <article class="work-row">
+          <div class="mono-meta">02 / WEB SCRAPING</div>
+          <div>
+            <h3 style="margin-top: 0;">Brooklyn Gym Attendance Heatmap</h3>
+            <p style="margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--ink-muted);">
+              Hourly live occupancy scraped over one month and cleaned in Excel to pinpoint off-peak training windows across days of the week.
+            </p>
+            <div class="mono-meta">Cloud Web Scraper · Excel · Tableau</div>
+          </div>
+          <div class="work-row__cta">
+            <a href="gym_attendance.html">Read case study →</a>
+          </div>
+        </article>
 
-				<!-- One -->
-				<section id="one" class="wrapper style3 fade-up">
-					<div class="inner">
-						<h2>About me</h2>
-						<p>Hi, I'm Timo.
-							<br><br>Years of working in international affairs, combined with training as a data analyst, help me understand and address complex big-picture challenges. I am interested in using the vast amounts of information at our disposal to understand and address the complex challenges we face today. In the past, I have gained critical insight into strategic decision-making at the United Nations and a deep understanding of how to use analytics to better inform key decisions. Now, I am looking for a role that will allow me to use large data sets to understand complex trends while applying my skills in analysis, reporting and stakeholder management.</p>
-						<div class="features">
-							<section>
-								<span class="icon solid major fa-chart-line"></span>
-								<h3>Analytical thinker</h3>
-								<p>I excel in quickly analyzing complex and data rich contexts, identifying key problem points and developing solutions while maintaining a big-picture outlook.</p>
-							</section>
-							<section>
-								<span class="icon solid major fa-address-card"></span>
-								<h3>Team player</h3>
-								<p>I love the enriching experience of working with great people representing diverse and new perspectives, and collaborating to create a collective achievement.</p>
-							</section>
-							<section>
-								<span class="icon solid major fa-bullhorn"></span>
-								<h3>Strong communicator</h3>
-								<p>I have extensive experience breaking down complex and sensitive issues into communications tailored to the needs of diverse audiences, including senior United Nations leadership.
-								</p>
-							</section>
-							<section>
-								<span class="icon solid major fa-compass"></span>
-								<h3>Highly adaptable</h3>
-								<p>My work has taken me around the world, requiring that I work well within culturally diverse teams, under tight deadlines, and facing complex challenges.</p>
-							</section>
-						</div>
-						<ul class="actions">
-						</ul>
-					</div>
-				</section>	
+        <!-- 03 SQL -->
+        <article class="work-row work-row--last">
+          <div class="mono-meta">03 / SQL &amp; STRATEGY</div>
+          <div>
+            <h3 style="margin-top: 0;">Rockbuster Video Rental SQL Analysis</h3>
+            <p style="margin-bottom: 0.5rem; font-size: 0.95rem; color: var(--ink-muted);">
+              Customer lifetime value, geographic revenue concentration, and catalog demand queried via PostgreSQL CTEs to guide a streaming pivot.
+            </p>
+            <div class="mono-meta">PostgreSQL (Joins, Subqueries, CTEs) · Tableau</div>
+          </div>
+          <div class="work-row__cta">
+            <a href="video_rentals.html">Read case study →</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-				<!-- Two -->
-				<section id="two" class="wrapper style2 spotlights">
-					<section>
-						<a href="#" class="image"><img src="images/ihdi_co2.gif" alt="" data-position="20% center" /></a>
-						<div class="content">
-							<div class="inner">
-								<h2>Visualizing Data on CO2 Emissions and Human Development</h2>
-								<p>Three open source data sets wrestled and joined to analyze and visualize the relationship between emissions and development.</p>
-								<p>Tools used: Python (pandas, matplotlib), Tableau</p>
-								<ul class="actions">
-									<li><a href="co2_consumption.html" class="button">Learn more</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
-					<section>
-						<a href="#" class="image"><img src="images/gym_heat_small.png" alt="" data-position="70% center" /></a>
-						<div class="content">
-							<div class="inner">
-								<h2>Gym Attendance Heatmap</h2>
-								<p>Openly available web data on the attendance of a popular gym in New York City scraped, cleaned and visualized.</p>
-								<p>Tools used: Web Scraper, Excel, Tableau</p>
-								<ul class="actions">
-									<li><a href="gym_attendance.html" class="button">Learn more</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
-					<section>
-						<a href="#" class="image"><img src="images/rockbuster.png" alt="" data-position="25% 25%" /></a>
-						<div class="content">
-							<div class="inner">
-								<h2>Video Rental SQL Analysis</h2>
-								<p>Created recommendations to inform a company strategy based on an analysis of inventory, customer and regional data stored in a SQL database.</p>
-								<p>Tools used: PostgreSQL (ETL, joins, CTEs), Tableau</p>
-								<ul class="actions">
-									<li><a href="video_rentals.html" class="button">Learn more</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
-				</section>
-					
-				<!-- Three -->
-					<section id="three" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Get in touch</h2>
-							<p>Do I sound like a good fit for your team? Please send me a message and let's talk. You can also find me on the platforms below.</p>
-							<div class="split style1">
-								<section>
-									<form method="post" action="https://formspree.io/f/xnqyjyza">
-										<div class="fields">
-											<div class="field half">
-												<label for="name">Your name</label>
-												<input type="text" name="name" id="name" />
-											</div>
-											<div class="field half">
-												<label for="email">Your email</label>
-												<input type="text" name="email" id="email" />
-											</div>
-											<div class="field">
-												<label for="message">Message</label>
-												<textarea name="message" id="message" rows="5"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><a href="" class="button submit">Send Message</a></li>
-										</ul>
-									</form>
-								</section>
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>Let's connect</h3>
-											<ul class="icons">
-												<li><a href="http://www.linkedin.com/in/timoknoepfli" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-												<li><a href="https://github.com/tknoepfli" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-												<li><a href="https://public.tableau.com/app/profile/timo.knoepfli" class="icon solid fa-chart-line"><span class="label">Tableau</span></a></li>
-											</ul>
-										</li>
-										<li>
-											<h3>Location</h3>
-											<span>Zurich, Switzerland<br />
-											Open to relocating<br />
-											</span>
-										</li>
-										
-									</ul>
-								</section>
-							</div>
-						</div>
-					</section>
+    <!-- About -->
+    <section id="about" class="section-band">
+      <div class="container">
+        <div class="split-grid split-grid--about">
+          <div class="measure">
+            <h2 class="eyebrow" style="margin-top: 0;">About</h2>
+            <p style="font-family: var(--font-serif); font-size: 1.55rem; line-height: 1.3; color: var(--ink); margin-bottom: 1rem;">
+              From United Nations policy briefings to reproducible analytics.
+            </p>
+            <p>
+              Years of working in international affairs taught me how senior decision-makers actually use evidence: under tight deadlines, across uneven cross-country reporting, and with no patience for jargon. At the United Nations, I translated complex operational and political developments into clear executive briefs.
+            </p>
+            <p style="margin-bottom: 0;">
+              Today I bring that same rigor to quantitative work—auditing raw datasets, documenting every join and methodological trade-off, and building clean interactive graphics that let readers test the data themselves.
+            </p>
+          </div>
 
-			</div>
+          <div>
+            <h3 class="eyebrow" style="margin-top: 0;">Background &amp; Toolkit</h3>
+            <dl class="ledger-list">
+              <div class="ledger-list__row">
+                <dt>Analysis</dt>
+                <dd>Python · pandas · statsmodels</dd>
+              </div>
+              <div class="ledger-list__row">
+                <dt>Databases</dt>
+                <dd>PostgreSQL · SQL CTEs</dd>
+              </div>
+              <div class="ledger-list__row">
+                <dt>Visualization</dt>
+                <dd>Native SVG · Tableau</dd>
+              </div>
+              <div class="ledger-list__row">
+                <dt>Domain</dt>
+                <dd>UN Affairs · Climate · Policy</dd>
+              </div>
+              <div class="ledger-list__row">
+                <dt>Location</dt>
+                <dd>Zurich (Open to relocate)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
 
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Timo Knoepfli. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
-				</div>
-			</footer>
+    <!-- Contact -->
+    <section id="contact" class="section-band" style="border-bottom: 0;">
+      <div class="container">
+        <div class="split-grid split-grid--contact">
+          <div>
+            <h2 class="eyebrow" style="margin-top: 0;">Contact</h2>
+            <p style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--ink); margin-bottom: 0.75rem;">
+              Get in touch
+            </p>
+            <p style="font-size: 0.95rem; color: var(--ink-muted);">
+              Open to data analytics and policy-intelligence roles in Zurich or internationally.
+            </p>
+            <div class="work-links">
+              <a href="https://www.linkedin.com/in/timoknoepfli">LinkedIn</a>
+              <a href="https://github.com/tknoepfli">GitHub</a>
+              <a href="https://public.tableau.com/app/profile/timo.knoepfli">Tableau Public</a>
+            </div>
+          </div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+          <form method="post" action="https://formspree.io/f/xnqyjyza" class="contact-form">
+            <div>
+              <label for="name" class="field-label">Your name</label>
+              <input type="text" name="name" id="name" required class="field-input" placeholder="Name" />
+            </div>
+            <div>
+              <label for="email" class="field-label">Your email</label>
+              <input type="email" name="email" id="email" required class="field-input" placeholder="you@example.com" />
+            </div>
+            <div class="contact-form__full">
+              <label for="message" class="field-label">Message</label>
+              <textarea name="message" id="message" rows="3" required class="field-input" placeholder="A short note…"></textarea>
+            </div>
+            <div class="contact-form__full">
+              <button type="submit" class="btn-dark">Send Message →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-	</body>
+  <footer class="container site-footer" style="border-top: 1px solid var(--rule);">
+    <span>&copy; Timo Knoepfli · Zurich</span>
+    <span>Static HTML · Hand-crafted editorial CSS</span>
+  </footer>
+
+</body>
 </html>

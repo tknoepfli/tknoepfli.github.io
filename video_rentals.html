@@ -1,101 +1,99 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Video Rental SQL Analysis</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Rental SQL Analysis — Timo Knoepfli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4XYJ4VN31Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4XYJ4VN31Q');
+  </script>
+</head>
+<body>
 
-	<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XYJ4VN31Q"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Timo Knoepfli</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work">← Back to Work</a>
+        <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a>
+        <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
 
-  gtag('config', 'G-4XYJ4VN31Q');
-</script>
+  <main class="container">
+    <article style="padding-top: 3rem;">
+      <div class="measure">
+        <p class="eyebrow">03 / SQL &amp; Strategy</p>
+        <h1>Video Rental SQL Analysis</h1>
+        <div class="byline-bar">
+          <span>By Timo Knoepfli</span>
+          <span>·</span>
+          <span>PostgreSQL (Joins, Subqueries, CTEs) · Tableau</span>
+        </div>
+      </div>
 
-	<body class="is-preload">
+      <div class="media-frame">
+        <img src="images/sql_code.png" alt="PostgreSQL query example for Rockbuster rental analysis" />
+      </div>
 
-		<!-- Header -->
-			<header id="header">
-				<a href="index.html" class="title">Timo Knoepfli - Data Analytics Case Study</a>
-				<nav>
-					<ul>
-						<li><a href="index.html">Home</a></li>
-						<li><a href="index.html#two" class="active">Portfolio</a></li>
-						<li><a href="index.html#three">Contact</a></li>
-					</ul>
-				</nav>
-			</header>
+      <div class="measure">
+        <h2>1. Project overview</h2>
+        <p><strong>What:</strong><br />In this scenario-based challenge, the analysis provides data-driven answers to key business questions presented by Rockbuster Stealth Management to inform the 2020 company strategy—based on customer and sales data extracted via PostgreSQL and visualized in Tableau.</p>
+        <p><strong>Why:</strong><br />Rockbuster Stealth operates video rental stores across the globe and wanted an analysis of customer demographics and rental transactions to guide its transition into an online movie streaming platform.</p>
+        <p><strong>How:</strong></p>
+        <ol>
+          <li>Query the data using PostgreSQL</li>
+          <li>Visualize key data insights with Tableau</li>
+        </ol>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+        <h2>2. Extracting and visualizing the data</h2>
+        <h3>Examining the data</h3>
+        <p>Surfacing relevant insights from the PostgreSQL database included the following:</p>
+        <ul>
+          <li>Writing SQL queries</li>
+          <li>Cleaning, grouping and summarizing</li>
+          <li>Joining tables</li>
+          <li>Writing subqueries and common table expressions</li>
+          <li>Drafting technical documentation</li>
+        </ul>
+        <p>For full query details, see the <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster">GitHub repository</a>.</p>
 
-				<!-- Main -->
-					<section id="main" class="wrapper">
-						<div class="inner">
-							<h1 class="major">Video Rental SQL Analysis</h1>
-							<span class="image fit"><img src="images/sql_code.png" alt="" /></span>
-							<h2>1. Project overview</h2>
-							<p><b>What:</b><br>In this scenario-based challenge, the analysis aims to provide data-driven answers to key business questions presented by Rockbuster Stealth Management to inform the 2020 company strategy. The following is based on data extracted via PostgreSQL and visualized in Tableau. Analysis of customer and sales data stored in a SQL database to inform the online transition of a video rental business.</p>
-							<p><b>Why:</b><br>Rockbuster Stealth operates video rental stores across the globe. The company is interested in an analysis of customer demographics and rental transactions to inform its strategy as it transitions into an online movie streaming platform.</p>
-							<p><b>How:</b><br>1. Query the data using PostgreSQL<br>
-								2. Visualize key data insights with Tableau
-							<h2>2. Extracting and visualizing the data</h2>
-								<h3>Examining the data</h3>
-								<p>Surfacing relevant insights from the PostgreSQL database included the following:</p> 
-								<li>Writing SQL queries</li>
-								<li>Cleaning, grouping and summarizing</li>
-								<li>Joining tables</li>
-								<li>Writing subqueries and common table expressions </li>
-								<li>Draft Technical documentation</li><br>
-								<p>For more detail, feel free to have a look at the <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster" >GitHub repository</a>.</p>
-								<h3>Surfacing key insights:</h3>
-								<p>Management defined the key questions in this scenario, including:</b></p>
-								<li>How much do different movie genres and ratings contribute to rental revenue?</li>
-								<li>Where is the company's customer base located, including the top customers?</li>
-								 <li>How do sales vary in different regions?</li><br>
-								<h3>Visualizing Insights</h3>
-								<p>Some of the key insights were then visualized in Tableau (see <a href="https://public.tableau.com/views/VideoRentalsVisualizations/Genrebarchart?:language=en-US&:display_count=n&:origin=viz_share_link" >Tableau Public</a>). In addition, a presentation was prepared for management.</p>
-							<h2>3. Recommendations</h2>
-							<b>Some key insights resulting from the analysis:</b>
-							<li>Rockbuster has <b>loyal customers all around the globe</b>, indicating significant universal appeal to drive expansion.</li>
-							<li>While Rockbuster has global appeal, Management may wish to first <b>focus its transition to streaming on its core markets</b> in Asia and the Americas.</li>
-							<li>Rockbuster's customers <b>enjoy its broad movie catalog</b> in terms of ratings and genres, which should be maintained in the future.</li>
-							<li>However, the <b>performance of individual movies</b> should be continuously monitored to shape and expand Rockbuster's library.</li>
-							<br>
+        <h3>Surfacing key insights</h3>
+        <p>Management defined the core questions in this scenario:</p>
+        <ul>
+          <li>How much do different movie genres and ratings contribute to rental revenue?</li>
+          <li>Where is the company's customer base located, including the top customers?</li>
+          <li>How do sales vary across different regions?</li>
+        </ul>
 
-						</div>
-					</section>
+        <h3>Visualizing Insights</h3>
+        <p>Key insights were visualized in Tableau (see <a href="https://public.tableau.com/views/VideoRentalsVisualizations/Genrebarchart?:language=en-US&:display_count=n&:origin=viz_share_link">Tableau Public</a>), accompanied by an executive presentation for management.</p>
 
-			</div>
+        <h2>3. Recommendations</h2>
+        <ul>
+          <li>Rockbuster has <strong>loyal customers all around the globe</strong>, indicating strong universal appeal to drive expansion.</li>
+          <li>While Rockbuster has global reach, management should first <strong>focus its transition to streaming on its core markets</strong> in Asia and the Americas.</li>
+          <li>Customers <strong>enjoy its broad movie catalog</strong> in terms of ratings and genres, which should be maintained during the transition.</li>
+          <li>The <strong>performance of individual titles</strong> should be continuously monitored to shape and expand Rockbuster's streaming library.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
 
-		<!-- Footer -->
-			<footer id="footer" class="wrapper alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Timo Knoepfli. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
-				</div>
-			</footer>
+  <footer class="container site-footer" style="border-top: 1px solid var(--rule); margin-top: 2rem;">
+    <span>&copy; Timo Knoepfli · Zurich</span>
+    <span><a href="index.html">Home</a> · <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a></span>
+  </footer>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+</body>
 </html>
