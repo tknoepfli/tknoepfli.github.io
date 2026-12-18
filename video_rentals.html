@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Video Rental SQL Analysis — Timo Knoepfli</title>
+  <title>Video Rental SQL Analysis | Timo Knoepfli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
       <a href="index.html" class="site-brand">Timo Knoepfli</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="index.html#work">← Back to Work</a>
-        <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a>
+        <a href="co2_consumption_v2.html">CO₂ &amp; Development (v2)</a>
         <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster">GitHub Repo</a>
       </nav>
     </div>
@@ -48,51 +48,49 @@
 
       <div class="measure">
         <h2>1. Project overview</h2>
-        <p><strong>What:</strong><br />In this scenario-based challenge, the analysis provides data-driven answers to key business questions presented by Rockbuster Stealth Management to inform the 2020 company strategy—based on customer and sales data extracted via PostgreSQL and visualized in Tableau.</p>
-        <p><strong>Why:</strong><br />Rockbuster Stealth operates video rental stores across the globe and wanted an analysis of customer demographics and rental transactions to guide its transition into an online movie streaming platform.</p>
+        <p><strong>What:</strong><br />A PostgreSQL and Tableau case study based on a fictional video rental company (Rockbuster Stealth), analyzing customer, inventory, and sales records to inform its 2020 launch strategy.</p>
+        <p><strong>Why:</strong><br />Rockbuster operates physical rental stores globally and wanted an analysis of its customer base and transaction history before moving into online video rentals.</p>
         <p><strong>How:</strong></p>
         <ol>
-          <li>Query the data using PostgreSQL</li>
-          <li>Visualize key data insights with Tableau</li>
+          <li>Query and aggregate the relational database in PostgreSQL</li>
+          <li>Visualize the main findings in Tableau</li>
         </ol>
 
-        <h2>2. Extracting and visualizing the data</h2>
-        <h3>Examining the data</h3>
-        <p>Surfacing relevant insights from the PostgreSQL database included the following:</p>
+        <h2>2. Querying and visualizing the data</h2>
+        <h3>Database analysis</h3>
+        <p>Working directly with the PostgreSQL database involved:</p>
         <ul>
-          <li>Writing SQL queries</li>
-          <li>Cleaning, grouping and summarizing</li>
-          <li>Joining tables</li>
-          <li>Writing subqueries and common table expressions</li>
-          <li>Drafting technical documentation</li>
+          <li>Writing SQL queries for cleaning, grouping, and summarizing transactions</li>
+          <li>Joining customer, payment, inventory, and geographic tables</li>
+          <li>Using subqueries and common table expressions (CTEs)</li>
+          <li>Documenting the schema and query logic</li>
         </ul>
-        <p>For full query details, see the <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster">GitHub repository</a>.</p>
+        <p>All SQL scripts and documentation are available in the <a href="https://github.com/tknoepfli/SQL-Queries-Rockbuster">GitHub repository</a>.</p>
 
-        <h3>Surfacing key insights</h3>
-        <p>Management defined the core questions in this scenario:</p>
+        <h3>Core questions</h3>
+        <p>The analysis focused on three questions from management:</p>
         <ul>
           <li>How much do different movie genres and ratings contribute to rental revenue?</li>
-          <li>Where is the company's customer base located, including the top customers?</li>
-          <li>How do sales vary across different regions?</li>
+          <li>Where are customers located, and where are the highest-value customers concentrated?</li>
+          <li>How do total sales vary across regions?</li>
         </ul>
 
-        <h3>Visualizing Insights</h3>
-        <p>Key insights were visualized in Tableau (see <a href="https://public.tableau.com/views/VideoRentalsVisualizations/Genrebarchart?:language=en-US&:display_count=n&:origin=viz_share_link">Tableau Public</a>), accompanied by an executive presentation for management.</p>
+        <h3>Visualizing the results</h3>
+        <p>The outputs were visualized in Tableau (available on <a href="https://public.tableau.com/views/VideoRentalsVisualizations/Genrebarchart?:language=en-US&:display_count=n&:origin=viz_share_link">Tableau Public</a>) and summarized in a short slide deck for management.</p>
 
         <h2>3. Recommendations</h2>
         <ul>
-          <li>Rockbuster has <strong>loyal customers all around the globe</strong>, indicating strong universal appeal to drive expansion.</li>
-          <li>While Rockbuster has global reach, management should first <strong>focus its transition to streaming on its core markets</strong> in Asia and the Americas.</li>
-          <li>Customers <strong>enjoy its broad movie catalog</strong> in terms of ratings and genres, which should be maintained during the transition.</li>
-          <li>The <strong>performance of individual titles</strong> should be continuously monitored to shape and expand Rockbuster's streaming library.</li>
+          <li><strong>Prioritize core regions first:</strong> Although Rockbuster has customers across many countries, revenue is concentrated in Asia and the Americas. Launching the online service in those markets first makes the most sense.</li>
+          <li><strong>Keep the catalog broad:</strong> Revenue is spread evenly across film genres and ratings rather than dependent on a single niche, so the streaming catalog should maintain that variety.</li>
+          <li><strong>Track title-level performance:</strong> Ongoing monitoring of individual films and genres should guide licensing and future additions to the library.</li>
         </ul>
       </div>
     </article>
   </main>
 
   <footer class="container site-footer" style="border-top: 1px solid var(--rule); margin-top: 2rem;">
-    <span>&copy; Timo Knoepfli · Switzerland</span>
-    <span><a href="index.html">Home</a> · <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a></span>
+    <span>&copy; Timo Knoepfli</span>
+    <span><a href="index.html">Home</a> · <a href="co2_consumption_v2.html">CO₂ &amp; Development (v2)</a></span>
   </footer>
 
 </body>

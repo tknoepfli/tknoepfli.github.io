@@ -67,7 +67,7 @@
   }
 
   function fmt(v, d) {
-    return v === null || v === undefined ? "—" : Number(v).toFixed(d);
+    return v === null || v === undefined ? "n/a" : Number(v).toFixed(d);
   }
 
   function pointColor(c) {
@@ -158,7 +158,7 @@
     svg.appendChild(svgEl("text", {
       x: m.left + 6, y: y23 - 6, fill: "#b84a27",
       "font-size": "12", "font-family": "IBM Plex Mono, monospace",
-    }, "2.3 t (2021 Oxfam 1.5°C benchmark — now tighter under 2026 budget)"));
+    }, "2.3 t (2021 Oxfam 1.5°C benchmark, tighter under 2026 budget)"));
 
     // Axis titles
     svg.appendChild(svgEl("text", {
@@ -220,7 +220,7 @@
           <div style="font-family:IBM Plex Mono,monospace;">
             <div>Consumption CO₂ (3y): <b>${fmt(c.cons_r3, 2)} t</b> (${c.cons_yr})</div>
             <div>IHDI (${c.ihdi_yr}): <b>${fmt(c.ihdi, 3)}</b> · HDI: <b>${fmt(c.hdi, 3)}</b></div>
-            <div>Happiness (${c.hap_yr || "—"}): <b>${c.happy !== null ? fmt(c.happy, 2) + " / 10" : "—"}</b></div>
+            <div>Happiness (${c.hap_yr || "n/a"}): <b>${c.happy !== null ? fmt(c.happy, 2) + " / 10" : "n/a"}</b></div>
             <div style="color:#9fd3d6;margin-top:3px;">Click dot to inspect trajectory ↓</div>
           </div>
         `);
@@ -340,7 +340,7 @@
           <div style="font-weight:600;margin-bottom:4px;">${c.name}</div>
           <div style="font-family:IBM Plex Mono,monospace;">
             <div>Cons. CO₂ change: <b>${c.cons_pct > 0 ? "+" : ""}${fmt(c.cons_pct, 1)}%</b></div>
-            <div>Terr. CO₂ change: <b>${c.terr_pct !== null ? (c.terr_pct > 0 ? "+" : "") + fmt(c.terr_pct, 1) + "%" : "—"}</b></div>
+            <div>Terr. CO₂ change: <b>${c.terr_pct !== null ? (c.terr_pct > 0 ? "+" : "") + fmt(c.terr_pct, 1) + "%" : "n/a"}</b></div>
             <div>${labelIdx} change: <b>${c[chgKey] > 0 ? "+" : ""}${fmt(c[chgKey], 3)}</b></div>
           </div>
         `);
@@ -368,9 +368,9 @@
     const c = DATA.countries.find((x) => x.iso === selectedTrailIso) || DATA.countries[0];
     if (!c || !c.series || !c.series.length) return;
 
-    if (titleEl) titleEl.textContent = `${c.name}: Emissions vs. Human Development (2000–${c.terr_yr || c.hdi_yr})`;
+    if (titleEl) titleEl.textContent = `${c.name}: Emissions vs. Human Development (2000-${c.terr_yr || c.hdi_yr})`;
     if (metaEl) {
-      metaEl.textContent = `Cons. CO₂ (${c.cons_yr}): ${fmt(c.cons_r3, 2)} t · Post-Paris: ${c.cons_pct !== null ? (c.cons_pct > 0 ? "+" : "") + fmt(c.cons_pct, 1) + "%" : "—"} · IHDI (${c.ihdi_yr}): ${fmt(c.ihdi, 3)}`;
+      metaEl.textContent = `Cons. CO₂ (${c.cons_yr}): ${fmt(c.cons_r3, 2)} t · Post-Paris: ${c.cons_pct !== null ? (c.cons_pct > 0 ? "+" : "") + fmt(c.cons_pct, 1) + "%" : "n/a"} · IHDI (${c.ihdi_yr}): ${fmt(c.ihdi, 3)}`;
     }
 
     const W = 500;
@@ -487,9 +487,9 @@
         showTip(e, `
           <div style="font-weight:600;margin-bottom:3px;">${c.name} · ${row[0]}</div>
           <div style="font-family:IBM Plex Mono,monospace;">
-            <div>Cons. CO₂: <b>${row[1] !== null ? row[1].toFixed(2) + " t" : "—"}</b></div>
-            <div>Terr. CO₂: <b>${row[2] !== null ? row[2].toFixed(2) + " t" : "—"}</b></div>
-            <div>IHDI: <b>${row[3] !== null ? row[3].toFixed(3) : "—"}</b> · HDI: <b>${row[4] !== null ? row[4].toFixed(3) : "—"}</b></div>
+            <div>Cons. CO₂: <b>${row[1] !== null ? row[1].toFixed(2) + " t" : "n/a"}</b></div>
+            <div>Terr. CO₂: <b>${row[2] !== null ? row[2].toFixed(2) + " t" : "n/a"}</b></div>
+            <div>IHDI: <b>${row[3] !== null ? row[3].toFixed(3) : "n/a"}</b> · HDI: <b>${row[4] !== null ? row[4].toFixed(3) : "n/a"}</b></div>
           </div>
         `);
       });

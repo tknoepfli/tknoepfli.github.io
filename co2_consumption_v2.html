@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Can Societies Live Well Within Planetary Limits? (v2) — Timo Knoepfli</title>
+  <title>Can Societies Live Well Within Planetary Limits? (v2) | Timo Knoepfli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -35,23 +35,23 @@
     <article class="container">
       <header style="padding-top: 3rem;">
         <div class="measure">
-          <p class="eyebrow eyebrow--accent">Climate &amp; Human Development · Version 2 (2026 Rebuild)</p>
+          <p class="eyebrow eyebrow--accent">Climate &amp; Human Development · 2026 Edition (v2)</p>
           <h1>Can Societies Live Well Within Planetary Limits?</h1>
           <p class="hero__lead">
-            An updated, reproducible look at consumption-based CO₂ footprints, inequality-adjusted human development (IHDI), post-Paris decoupling, and the carbon inequality hidden inside national averages.
+            An updated look at consumption-based CO₂ footprints, inequality-adjusted human development (IHDI), post-Paris decoupling, and emissions inequality within countries.
           </p>
           <div class="byline-bar">
             <span>By Timo Knoepfli</span>
             <span>·</span>
-            <span>Rebuilt Dec 2026 (from 2023 Capstone)</span>
+            <span>Updated December 2026 (from 2023 capstone)</span>
             <span>·</span>
-            <span>Data through 2024–2025</span>
+            <span>Data through 2024-2025</span>
           </div>
 
           <div class="kpi-strip" aria-label="Key figures">
             <div>
               <div class="kpi-item__num">115</div>
-              <div class="kpi-item__label">Countries with paired CO₂ &amp; IHDI (up from 74 in v1)</div>
+              <div class="kpi-item__label">Countries with paired CO₂ and IHDI (up from 74 in v1)</div>
             </div>
             <div>
               <div class="kpi-item__num">59 / 110</div>
@@ -59,7 +59,7 @@
             </div>
             <div>
               <div class="kpi-item__num">4.74 t</div>
-              <div class="kpi-item__label">Global CO₂ per person in 2025 (above 2020's 4.45 t dip)</div>
+              <div class="kpi-item__label">Global CO₂ per person in 2025 (above the 4.45 t dip in 2020)</div>
             </div>
             <div>
               <div class="kpi-item__num">1</div>
@@ -69,15 +69,15 @@
 
           <aside class="callout">
             <div class="callout__head">
-              <h2 class="callout__title">Methodology Changelog: v1 (2023) → v2 (2026)</h2>
+              <h2 class="callout__title">Methodology Notes: v1 (2023) to v2 (2026)</h2>
               <a href="co2_consumption.html" class="mono-meta">View archived v1 →</a>
             </div>
             <ul>
-              <li><strong>Fixed silent country drops:</strong> v1 merged on raw country name strings and ran <code>dropna()</code> on a wide IHDI table before melting—silently dropping Germany, Japan, Croatia, Russia, Vietnam, New Zealand, Portugal, and Indonesia. Strict ISO-3 joins in <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption/blob/main/v2/fetch_and_clean.py"><code>v2/fetch_and_clean.py</code></a> expand paired CO₂ + IHDI coverage from <strong>74 to 115 countries</strong>.</li>
-              <li><strong>Post-COVID rolling trends:</strong> Switched from 10-year static averages to 3-year trailing rolling means (consumption CO₂ through 2024, territorial through 2025) and post-Paris (2015–latest) decoupling metrics with recency guards.</li>
-              <li><strong>Updated 2026 climate framing:</strong> The 2021 Oxfam/IEEP/SEI 2.3 t/person benchmark has tightened sharply; with the <em>Global Carbon Budget 2025</em> estimating roughly 170 GtCO₂ left for a 50% chance of 1.5°C from 2026 and UNEP's 2026 <em>Emissions Gap Report</em> warning of unavoidable overshoot, both a strict 2.3 t line and a wider 3.0 t window are shown for context.</li>
-              <li><strong>Closed the axis asymmetry:</strong> Added World Inequality Database (WID) bottom-50% vs. top-10% footprints across 49 countries, plus UNDP PHDI and Sustainable Development Index (SDI 2.0) comparisons.</li>
-              <li><strong>Web-native charts:</strong> Replaced the external Tableau iframe with fast, static JSON-backed SVG visualizations.</li>
+              <li><strong>Fixed country drops from v1:</strong> The 2023 version merged on country name strings and ran <code>dropna()</code> on a wide IHDI table before reshaping, which silently dropped Germany, Japan, Croatia, Russia, Vietnam, New Zealand, Portugal, and Indonesia. Strict ISO-3 joins in <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption/blob/main/v2/fetch_and_clean.py"><code>v2/fetch_and_clean.py</code></a> expand paired CO₂ and IHDI coverage from <strong>74 to 115 countries</strong>.</li>
+              <li><strong>Rolling trends past 2020:</strong> Replaced static 10-year averages with 3-year rolling averages (consumption CO₂ through 2024, territorial through 2025) and added post-Paris (2015-latest) decoupling metrics with recency checks.</li>
+              <li><strong>Updated 2026 climate context:</strong> The 2021 Oxfam/IEEP/SEI 2.3 t/person benchmark has tightened further. With the <em>Global Carbon Budget 2025</em> estimating roughly 170 GtCO₂ remaining for a 50% chance of 1.5°C from 2026 and UNEP's 2026 <em>Emissions Gap Report</em> pointing to unavoidable overshoot, both the 2.3 t line and a 3.0 t reference zone are shown for context.</li>
+              <li><strong>Within-country emissions inequality:</strong> Added World Inequality Database (WID) bottom-50% vs. top-10% footprints across 49 countries, alongside UNDP PHDI and Sustainable Development Index (SDI 2.0) comparisons.</li>
+              <li><strong>Interactive web charts:</strong> Replaced the external Tableau embed with static JSON-backed SVG charts.</li>
             </ul>
           </aside>
 
@@ -90,10 +90,10 @@
         <div class="measure">
           <h2>1. Who lives well at a sustainable footprint?</h2>
           <p>
-            Using <strong>consumption-based CO₂</strong> (adjusting territorial emissions for carbon embodied in imports and exports) prevents rich service economies from looking artificially clean by offshoring heavy industry. Pairing it with the <strong>Inequality-adjusted Human Development Index (IHDI)</strong> raises the wellbeing bar above raw GDP.
+            Using <strong>consumption-based CO₂</strong> (adjusting territorial emissions for carbon embodied in imports and exports) prevents service economies from appearing cleaner simply by offshoring heavy industry. Pairing it with the <strong>Inequality-adjusted Human Development Index (IHDI)</strong> also sets a higher bar for wellbeing than GDP per capita.
           </p>
           <p>
-            Even with 115 countries recovered in v2, the sweet spot remains virtually empty: only <strong>Albania</strong> (2.00 t/person, IHDI 0.764) sits below 2.3 t with IHDI ≥ 0.70. Widening the threshold to 3.0 t adds only <strong>Armenia</strong> (2.52 t, IHDI 0.732), with <strong>Costa Rica</strong> (2.94 t, IHDI 0.698) and <strong>Uruguay</strong> (3.20 t, IHDI 0.745) just outside. As in v1, subjective life satisfaction (World Happiness Cantril ladder) adds valuable nuance—highlighting Costa Rica (7.44) and Uruguay (6.64) ahead of Albania (5.66)—without shrinking the core dataset when kept as an optional toggle below.
+            Even across the 115 countries in v2, almost none meet both criteria: only <strong>Albania</strong> (2.00 t/person, IHDI 0.764) sits at or below 2.3 t with IHDI ≥ 0.70. Widening the threshold to 3.0 t adds only <strong>Armenia</strong> (2.52 t, IHDI 0.732), with <strong>Costa Rica</strong> (2.94 t, IHDI 0.698) and <strong>Uruguay</strong> (3.20 t, IHDI 0.745) close behind. As in v1, subjective life satisfaction (World Happiness Cantril ladder) adds useful context: Costa Rica scores 7.44 and Uruguay 6.64, compared with 5.66 for Albania. Including it as an optional toggle below keeps the full 115-country sample intact.
           </p>
         </div>
 
@@ -140,12 +140,12 @@
       <!-- Section 2 -->
       <section style="padding: 1rem 0;">
         <div class="measure">
-          <h2>2. Who is actually decoupling since Paris? (2015–latest)</h2>
+          <h2>2. Who is decoupling since Paris? (2015-latest)</h2>
           <p>
-            Global per-capita CO₂ dipped briefly to <strong>4.45 t</strong> in 2020 during COVID-19 lockdowns before rebounding to <strong>4.74 t</strong> by 2024–2025. To separate temporary pandemic drops from structural clean-energy progress, v2 measures post-Paris percentage changes on 3-year rolling means alongside IHDI (or HDI) gains over the same window.
+            Global per-capita CO₂ dipped to <strong>4.45 t</strong> in 2020 during COVID-19 lockdowns before returning to <strong>4.74 t</strong> by 2024-2025. To separate temporary pandemic drops from longer-term reductions, v2 measures post-Paris percentage changes on 3-year rolling averages alongside IHDI (or HDI) gains over the same period.
           </p>
           <p>
-            Among 110 countries meeting recency checks, <strong>59</strong> cut consumption-based CO₂ per capita while raising IHDI—led by European and OECD economies such as <strong>Switzerland</strong> (-31.8% to 13.17 t, IHDI +0.011), <strong>Norway</strong> (-33.9% to 6.89 t), <strong>Finland</strong> (-26.9% to 8.32 t), and the <strong>United Kingdom</strong> (-24.4% to 7.10 t). Meanwhile, fast-growing Asian economies like <strong>Vietnam</strong> (+54.1%) and <strong>Indonesia</strong> (+29.9%) saw footprints rise alongside human development gains, though from much lower per-capita baselines.
+            Among 110 countries meeting recency checks, <strong>59</strong> reduced consumption-based CO₂ per capita while raising IHDI, including European and OECD countries such as <strong>Switzerland</strong> (-31.8% to 13.17 t, IHDI +0.011), <strong>Norway</strong> (-33.9% to 6.89 t), <strong>Finland</strong> (-26.9% to 8.32 t), and the <strong>United Kingdom</strong> (-24.4% to 7.10 t). Over the same period, fast-growing Asian economies such as <strong>Vietnam</strong> (+54.1%) and <strong>Indonesia</strong> (+29.9%) saw footprints rise alongside human development gains, starting from much lower per-capita baselines.
           </p>
         </div>
 
@@ -154,7 +154,7 @@
             <div class="chart-box__head">
               <div>
                 <h3 class="chart-box__title">Post-Paris Decoupling Quadrant</h3>
-                <p class="chart-box__sub">Consumption CO₂ change (%) vs. wellbeing gain (2015–latest)</p>
+                <p class="chart-box__sub">Consumption CO₂ change (%) vs. wellbeing gain (2015-latest)</p>
               </div>
               <div class="pill-group" role="group" aria-label="Choose development index">
                 <button type="button" class="filter-btn is-active" data-decouple-idx="ihdi">IHDI</button>
@@ -165,7 +165,7 @@
               <svg id="chart-decouple" viewBox="0 0 540 350" style="min-width: 440px; width: 100%; display: block;" role="img" aria-label="Post-Paris decoupling quadrant"></svg>
             </div>
             <figcaption class="chart-box__foot">
-              <span>Click any dot to load its 2000–2025 timeline →</span>
+              <span>Click any dot to load its 2000-2025 timeline →</span>
             </figcaption>
           </figure>
 
@@ -183,7 +183,7 @@
               <svg id="chart-trajectory" viewBox="0 0 500 310" style="min-width: 420px; width: 100%; display: block;" role="img" aria-label="Selected country emissions and IHDI trajectory"></svg>
             </div>
             <figcaption class="chart-box__foot">
-              <span>Left axis: tonnes CO₂/person · Right axis: IHDI / HDI (0.3–1.0)</span>
+              <span>Left axis: tonnes CO₂/person · Right axis: IHDI / HDI (0.3-1.0)</span>
             </figcaption>
           </figure>
         </div>
@@ -192,12 +192,12 @@
       <!-- Section 3 -->
       <section style="padding: 1rem 0;">
         <div class="measure">
-          <h2>3. Hidden inside the average: within-country carbon inequality</h2>
+          <h2>3. Inside the national average: within-country carbon inequality</h2>
           <p>
-            A methodological blind spot in v1 was pairing an <em>inequality-adjusted</em> wellbeing metric (IHDI) with an <em>unadjusted</em> national average footprint. Integrating personal carbon footprint distributions from the <strong>World Inequality Database (WID)</strong> across 49 countries resolves that asymmetry.
+            One limitation of v1 was pairing an <em>inequality-adjusted</em> wellbeing index (IHDI) with an <em>unadjusted</em> national average footprint. Adding personal carbon footprint distributions from the <strong>World Inequality Database (WID)</strong> across 49 countries shows how unevenly emissions are distributed inside each country.
           </p>
           <p>
-            In 2019 (latest WID distributed carbon release), the wealthiest 10% in the <strong>United States</strong> emitted <strong>50.58 tCO₂</strong> per person—7.5× the 6.72 t average of the bottom 50%. Even in <strong>Switzerland</strong>, where post-Paris consumption emissions fell sharply, the top decile averaged <strong>34.98 tCO₂</strong> per person. Conversely, <strong>Albania</strong>'s top 10% averaged <strong>5.20 tCO₂</strong>, showing far narrower domestic skew.
+            In 2019 (the latest WID distributed carbon release), the top 10% in the <strong>United States</strong> emitted <strong>50.58 tCO₂</strong> per person, or 7.5 times the 6.72 t average of the bottom 50%. Even in <strong>Switzerland</strong>, where post-Paris consumption emissions declined, the top decile averaged <strong>34.98 tCO₂</strong> per person. By comparison, <strong>Albania</strong>'s top 10% averaged <strong>5.20 tCO₂</strong>.
           </p>
         </div>
 
@@ -205,7 +205,7 @@
           <div class="chart-box__head">
             <div>
               <h3 class="chart-box__title">Personal Carbon Footprints: Bottom 50% vs. Mean vs. Top 10%</h3>
-              <p class="chart-box__sub">WID personal footprint including consumption &amp; capital ownership (2019, 49 countries)</p>
+              <p class="chart-box__sub">WID personal footprint including consumption and capital ownership (2019, 49 countries)</p>
             </div>
             <div class="pill-group" role="group" aria-label="WID preset">
               <button type="button" class="filter-btn is-active" data-wid-preset="featured">Featured contrast</button>
@@ -246,12 +246,12 @@
       <!-- Section 4 -->
       <section style="padding: 1rem 0 2rem 0;">
         <div class="measure">
-          <h2>4. Beyond single thresholds: PHDI vs. SDI 2.0</h2>
+          <h2>4. Composite indices: PHDI vs. SDI 2.0</h2>
           <p>
-            Since v1, sustainability metrics have moved toward composite indices that penalize human development directly for ecological overshoot—such as UNDP's <strong>Planetary pressures-adjusted HDI (PHDI)</strong> and the <strong>Sustainable Development Index 2.0 (SDI-C / SDI-1850)</strong>. Because both already embed CO₂ and material footprint inside their formulas, plotting either against CO₂ directly would double-count emissions. Instead, comparing them against each other across 149 countries shows where they agree and where strict boundary penalties bite hardest.
+            Recent sustainability frameworks discount human development directly for ecological overshoot, including UNDP's <strong>Planetary pressures-adjusted HDI (PHDI)</strong> and the <strong>Sustainable Development Index 2.0 (SDI-C / SDI-1850)</strong>. Because both already embed CO₂ and material footprint in their formulas, plotting either against CO₂ directly would count emissions twice. Comparing them against each other across 149 countries shows where the two frameworks agree and where stricter boundary penalties diverge.
           </p>
           <p>
-            Under SDI-C (2023), Latin American and Eastern European performers like <strong>Uruguay</strong> (0.804), <strong>Costa Rica</strong> (0.796), <strong>Armenia</strong> (0.785), and <strong>Albania</strong> (0.783) sit near the top, while ultra-high-footprint wealthy nations—such as the <strong>United States</strong> (HDI 0.940 → PHDI 0.689, SDI-C 0.088) and <strong>Switzerland</strong> (HDI 0.971 → PHDI 0.729, SDI-C 0.226)—face steep penalties under strong-sustainability accounting.
+            Under SDI-C (2023), countries such as <strong>Uruguay</strong> (0.804), <strong>Costa Rica</strong> (0.796), <strong>Armenia</strong> (0.785), and <strong>Albania</strong> (0.783) score near the top, while high-footprint countries like the <strong>United States</strong> (HDI 0.940 to PHDI 0.689, SDI-C 0.088) and <strong>Switzerland</strong> (HDI 0.971 to PHDI 0.729, SDI-C 0.226) receive much larger ecological discounts.
           </p>
         </div>
 
@@ -259,7 +259,7 @@
           <div class="chart-box__head">
             <div>
               <h3 class="chart-box__title">Composite Sustainability Indices: PHDI (2025) vs. SDI-C (2023)</h3>
-              <p class="chart-box__sub">n = 149 countries · Terracotta markers indicate HDI → PHDI penalty &gt; 0.14 points</p>
+              <p class="chart-box__sub">n = 149 countries · Terracotta markers indicate HDI to PHDI penalty &gt; 0.14 points</p>
             </div>
             <div class="pill-group" role="group" aria-label="Composite region filter">
               <button type="button" class="filter-btn is-active" data-comp-region="All">All</button>
@@ -278,7 +278,7 @@
                 <option value="">None (show key labels)</option>
               </select>
             </label>
-            <span class="mono-meta">Hover for HDI → PHDI drop &amp; SDI-1850 historical-equity score</span>
+            <span class="mono-meta">Hover for HDI to PHDI drop and SDI-1850 historical-equity score</span>
           </div>
 
           <div class="svg-scroll">
@@ -303,7 +303,7 @@
             <li><strong>Subjective Wellbeing:</strong> World Happiness Report / Gallup World Poll via OWID (<a href="https://ourworldindata.org/grapher/happiness-cantril-ladder">Cantril Ladder</a> through 2025).</li>
           </ul>
           <p class="mono-meta">
-            Full cleaning pipeline, CSV outputs, and coverage audit: <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption">github.com/tknoepfli/Python-Analysis-CO2-consumption</a>
+            Cleaning script, CSV outputs, and coverage audit: <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption">github.com/tknoepfli/Python-Analysis-CO2-consumption</a>
           </p>
         </div>
       </section>
@@ -311,7 +311,7 @@
   </main>
 
   <footer class="container site-footer" style="border-top: 1px solid var(--rule);">
-    <span>&copy; Timo Knoepfli · Switzerland</span>
+    <span>&copy; Timo Knoepfli</span>
     <span><a href="index.html">Home</a> · <a href="co2_consumption.html">Archived v1</a></span>
   </footer>
 

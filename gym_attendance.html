@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gym Attendance Heatmap — Timo Knoepfli</title>
+  <title>Gym Attendance Heatmap | Timo Knoepfli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
       <a href="index.html" class="site-brand">Timo Knoepfli</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="index.html#work">← Back to Work</a>
-        <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a>
+        <a href="co2_consumption_v2.html">CO₂ &amp; Development (v2)</a>
         <a href="https://public.tableau.com/app/profile/timo.knoepfli">Tableau Public</a>
       </nav>
     </div>
@@ -77,49 +77,45 @@
 
       <div class="measure">
         <h2>1. Project overview</h2>
-        <p><strong>What:</strong><br />A simple dashboard based on scraped publicly available web data, cleaned in Excel and visualized in Tableau.</p>
-        <p><strong>Why:</strong><br />As a member of this very popular (and often crowded) gym in Brooklyn, New York, I was interested in the optimal times to work out.</p>
+        <p><strong>What:</strong><br />A Tableau dashboard built from publicly available gym occupancy data, scraped hourly and cleaned in Excel.</p>
+        <p><strong>Why:</strong><br />As a member of this busy gym in Brooklyn, New York, I wanted to find the best days and times to work out without dealing with peak crowds.</p>
         <p><strong>How:</strong></p>
         <ol>
-          <li>Scrape data using a cloud web scraper</li>
-          <li>Quick data cleaning in Excel</li>
-          <li>Data visualization with Tableau to create a simple dashboard</li>
+          <li>Collect hourly attendance counts with a cloud web scraper</li>
+          <li>Clean and structure the dataset in Excel</li>
+          <li>Build an interactive dashboard in Tableau</li>
         </ol>
 
-        <h2>2. Analyzing and visualizing the data</h2>
-        <h3>Scraping the web data</h3>
-        <p>I decided to scrape the openly accessible attendance data from the gym’s website on an hourly basis for one month. In this case, I set up <strong>a cloud-based web scraper tool</strong> to store the desired data in a Google Sheet document.</p>
-        <p>After data collection was completed, I decided to use <strong>Excel to clean the data</strong> before visualization as this dataset is quite small.</p>
+        <h2>2. Collecting and visualizing the data</h2>
+        <h3>Scraping and cleaning</h3>
+        <p>I scraped the publicly posted live attendance count from the gym's website every hour for one month, using a <strong>cloud-based web scraper</strong> to log the readings directly into Google Sheets. Because the resulting dataset was small, I cleaned and formatted it in <strong>Excel</strong> before loading it into Tableau.</p>
 
-        <h3>Defining a research question</h3>
-        <p>As a member and frequent user of the gym in question, I was interested in the <strong>optimal days of the week and times of the day to avoid overcrowding.</strong></p>
+        <h3>Building the Tableau dashboard</h3>
+        <p>The dashboard pairs two views. First, an <strong>interactive line chart</strong> shows average attendance by hour, with a filter to switch between the overall weekly average and individual weekdays.</p>
+        <p>Second, a <strong>heatmap</strong> displays the full week at once. The color thresholds reflect personal observation at the gym: below 150 visitors is comfortable (blue), around 200 it starts to feel crowded (light red), and at 300 it is packed (dark red).</p>
 
-        <h3>Creating the Tableau dashboard</h3>
-        <p>To make the data easily glanceable, I decided to create an <strong>interactive line chart that displays the average gym attendance by hour</strong>. Users can choose whether they would like to see the weekly average or by a specific weekday.</p>
-        <p>In addition, I created a <strong>heatmap</strong> as this format is uniquely suited to display the hourly average attendance in one visualization. The color grading is based on personal observation: below 150 gym goers in attendance seems optimal (blue), at 200 it starts getting crowded (light red), and at 300 the gym is packed (dark red).</p>
-
-        <h2>3. Insights and next steps</h2>
-        <p><strong>The insights represented on the dashboard:</strong></p>
+        <h2>3. Findings and next steps</h2>
+        <p><strong>Key findings:</strong></p>
         <ul>
-          <li>The highest overall average attendance measured was at 7pm. This varies by weekday: from Monday to Thursday, the gym gets crowded between 5pm and 9pm; on Friday, this shifts slightly earlier (3pm to 9pm); on Saturday and Sunday, peak attendance runs between 11am and 6pm.</li>
-          <li>For someone working traditional office hours, the best way to avoid the crowds is either early morning, late at night, or—for those living nearby—during a lunch break.</li>
+          <li>Overall attendance peaks at 7pm. From Monday to Thursday, crowds build between 5pm and 9pm. On Friday, the busy window starts earlier (3pm to 9pm), and on weekends peak attendance runs from 11am to 6pm.</li>
+          <li>For anyone working standard office hours, the quietest windows are early morning, late evening, or (if living nearby) over lunch.</li>
         </ul>
 
         <p><strong>Next steps:</strong></p>
         <ul>
-          <li>The following month's gym attendance tracked very closely with the collected data and proved a useful guide to timing daily visits. Collecting hourly data for a full year alongside local weather data would account for seasonal patterns.</li>
+          <li>Attendance in the following month tracked closely with the initial sample and worked well for planning visits. Extending data collection across a full year alongside local weather data would capture seasonal shifts as well.</li>
         </ul>
 
         <p>
-          Please feel free to check out the dashboard <a href="#top">at the top</a> of this page or <a href="https://public.tableau.com/app/profile/timo.knoepfli">on Tableau Public</a>.
+          You can view the interactive dashboard <a href="#top">at the top</a> of this page or <a href="https://public.tableau.com/app/profile/timo.knoepfli">on Tableau Public</a>.
         </p>
       </div>
     </article>
   </main>
 
   <footer class="container site-footer" style="border-top: 1px solid var(--rule); margin-top: 2rem;">
-    <span>&copy; Timo Knoepfli · Switzerland</span>
-    <span><a href="index.html">Home</a> · <a href="co2_consumption_v2.html">CO₂ Rebuild v2</a></span>
+    <span>&copy; Timo Knoepfli</span>
+    <span><a href="index.html">Home</a> · <a href="co2_consumption_v2.html">CO₂ &amp; Development (v2)</a></span>
   </footer>
 
 </body>
