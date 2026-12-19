@@ -1,0 +1,466 @@
+/* ==========================================================================
+   CO2 & Human Development v2: Page-scoped styles layered on editorial.css
+   ========================================================================== */
+
+:root {
+  --v2-charcoal: #1f2933;
+  --v2-teal: #0f766e;
+  --v2-teal-soft: rgba(15, 118, 110, 0.1);
+  --v2-ochre: #d97706;
+  --v2-brick: #b91c1c;
+  --v2-crimson: #7f1d1d;
+  --v2-slate: #64748b;
+  --v2-grid: #e5e7eb;
+}
+
+.v2-main {
+  padding-bottom: 2.5rem;
+}
+
+.v2-measure {
+  max-width: 720px;
+}
+
+.v2-hero {
+  padding: 2.75rem 0 2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.v2-hero h1 {
+  color: var(--v2-charcoal);
+  margin-bottom: 0.9rem;
+}
+
+.v2-archive-link {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0.9rem 0 1.5rem 0;
+}
+
+/* 3-column summary box: What changed from v1 to v2 */
+.v2-changes-box {
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--v2-teal);
+  padding: 1.15rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.v2-changes-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.v2-changes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .v2-changes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.v2-change-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 1rem;
+}
+
+.v2-change-item h3 {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--v2-charcoal);
+  margin: 0 0 0.4rem 0;
+}
+
+.v2-change-item p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+/* Act sections */
+.v2-act {
+  padding: 2.5rem 0 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.v2-act--last {
+  border-bottom: 0;
+}
+
+.v2-act-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-teal);
+  font-weight: 600;
+  margin: 0 0 0.35rem 0;
+}
+
+.v2-act h2 {
+  margin-top: 0;
+  color: var(--v2-charcoal);
+}
+
+/* Chart cards */
+.v2-chart-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  padding: 1rem;
+  margin: 1.5rem 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .v2-chart-card {
+    padding: 1.35rem 1.45rem;
+  }
+}
+
+.v2-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.85rem 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.v2-chart-title {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  color: var(--v2-charcoal);
+  margin: 0 0 0.2rem 0;
+}
+
+.v2-chart-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Controls & toggles */
+.v2-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--bg-tint);
+}
+
+.v2-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.v2-control-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.v2-toggle-btn {
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--v2-charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.34rem 0.68rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.v2-toggle-btn:hover {
+  border-color: var(--v2-charcoal);
+}
+
+.v2-toggle-btn[aria-pressed="true"] {
+  background: var(--v2-charcoal);
+  border-color: var(--v2-charcoal);
+  color: #ffffff;
+}
+
+.v2-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.v2-slider-wrap input[type="range"] {
+  width: 150px;
+  accent-color: var(--v2-teal);
+  cursor: pointer;
+}
+
+.v2-year-badge {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--v2-charcoal);
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  padding: 0.12rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--v2-charcoal);
+  cursor: pointer;
+}
+
+.v2-check-label input[type="checkbox"] {
+  accent-color: var(--v2-crimson);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Plotly container */
+.v2-plot {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.65rem;
+}
+
+.v2-plot--scatter {
+  min-height: 460px;
+}
+
+.v2-plot--slopes {
+  min-height: 430px;
+}
+
+.v2-plot--theil {
+  min-height: 320px;
+}
+
+.v2-plot--dumbbells {
+  min-height: 520px;
+}
+
+.v2-plot--global {
+  min-height: 340px;
+}
+
+.v2-plot--ci {
+  min-height: 480px;
+}
+
+.v2-chart-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--bg-tint);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+/* Static takeaway and callout boxes */
+.v2-takeaway {
+  background: var(--bg-tint);
+  border-left: 3px solid var(--v2-charcoal);
+  padding: 1rem 1.2rem;
+  margin: 1.35rem 0 0 0;
+  font-size: 0.94rem;
+}
+
+.v2-takeaway p:last-child,
+.v2-takeaway ul:last-child {
+  margin-bottom: 0;
+}
+
+.v2-methods-box {
+  background: #f8f6f1;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--v2-ochre);
+  padding: 0.95rem 1.15rem;
+  margin: 1rem 0 1.4rem 0;
+  font-size: 0.91rem;
+  color: var(--ink-body);
+}
+
+.v2-methods-box strong {
+  color: var(--v2-charcoal);
+}
+
+/* Act 4A grid: Chart + single-stat callout */
+.v2-act4a-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 820px) {
+  .v2-act4a-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  }
+}
+
+.v2-act4a-grid .v2-chart-card {
+  margin: 0;
+}
+
+.v2-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--v2-brick);
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.v2-stat-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-brick);
+  margin: 0 0 0.5rem 0;
+}
+
+.v2-stat-card__num {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.05;
+  color: var(--v2-charcoal);
+  margin: 0 0 0.65rem 0;
+}
+
+.v2-stat-card__quote {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+  margin: 0 0 0.75rem 0;
+}
+
+.v2-stat-card__source {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Closing nuance card */
+.v2-nuance-card {
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  padding: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+.v2-nuance-card h3 {
+  margin: 0 0 0.9rem 0;
+  color: var(--v2-charcoal);
+}
+
+.v2-nuance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .v2-nuance-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.v2-nuance-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  padding: 0.95rem 1rem;
+}
+
+.v2-nuance-item h4 {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--v2-charcoal);
+  margin: 0 0 0.4rem 0;
+}
+
+.v2-nuance-item p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.v2-error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 3px solid var(--v2-brick);
+  color: #7f1d1d;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.v2-sources {
+  padding: 2.25rem 0 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.v2-sources h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 639px) {
+  .v2-hero {
+    padding: 2rem 0 1.5rem 0;
+  }
+
+  .v2-act {
+    padding: 1.9rem 0 1.25rem 0;
+  }
+
+  .v2-slider-wrap input[type="range"] {
+    width: 120px;
+  }
+
+  .v2-plot--scatter {
+    min-height: 390px;
+  }
+
+  .v2-plot--slopes {
+    min-height: 370px;
+  }
+
+  .v2-plot--theil,
+  .v2-plot--global {
+    min-height: 300px;
+  }
+}

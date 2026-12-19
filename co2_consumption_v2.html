@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Can Societies Live Well Within Planetary Limits? (v2) | Timo Knoepfli</title>
+  <title>Beyond the National Average: Carbon Inequality and Human Development | Timo Knoepfli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="co2_v2/css/co2_v2.css?v=2" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4XYJ4VN31Q"></script>
   <script>
@@ -16,6 +17,8 @@
     gtag('js', new Date());
     gtag('config', 'G-4XYJ4VN31Q');
   </script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="co2_v2/js/co2_v2.js?v=2" defer></script>
 </head>
 <body>
 
@@ -23,314 +26,337 @@
     <div class="container site-header__inner">
       <a href="index.html" class="site-brand">Timo Knoepfli</a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="index.html#work" class="is-active">← Back to Work</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#work" class="is-active">Portfolio</a>
+        <a href="index.html#contact">Contact</a>
         <a href="co2_consumption.html">Archived v1</a>
-        <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption">GitHub Repo</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Header & Methodology Changelog -->
+  <main class="v2-main">
     <article class="container">
-      <header style="padding-top: 3rem;">
-        <div class="measure">
+
+      <!-- Header & Framing -->
+      <header class="v2-hero">
+        <div class="v2-measure">
           <p class="eyebrow eyebrow--accent">Climate &amp; Human Development · 2026 Edition (v2)</p>
-          <h1>Can Societies Live Well Within Planetary Limits?</h1>
+          <h1>Beyond the National Average: Carbon Inequality and Human Development</h1>
           <p class="hero__lead">
-            An updated look at consumption-based CO₂ footprints, inequality-adjusted human development (IHDI), post-Paris decoupling, and emissions inequality within countries.
+            Updating my 2023 CO2 and IHDI study to ask not just which countries live well within planetary limits, but who inside those countries drives the footprint.
           </p>
-          <div class="byline-bar">
-            <span>By Timo Knoepfli</span>
-            <span>·</span>
-            <span>Updated December 2026 (from 2023 capstone)</span>
-            <span>·</span>
-            <span>Data through 2024-2025</span>
-          </div>
-
-          <div class="kpi-strip" aria-label="Key figures">
-            <div>
-              <div class="kpi-item__num">115</div>
-              <div class="kpi-item__label">Countries with paired CO₂ and IHDI (up from 74 in v1)</div>
-            </div>
-            <div>
-              <div class="kpi-item__num">59 / 110</div>
-              <div class="kpi-item__label">Countries cutting consumption CO₂ while raising IHDI since 2015</div>
-            </div>
-            <div>
-              <div class="kpi-item__num">4.74 t</div>
-              <div class="kpi-item__label">Global CO₂ per person in 2025 (above the 4.45 t dip in 2020)</div>
-            </div>
-            <div>
-              <div class="kpi-item__num">1</div>
-              <div class="kpi-item__label">Country at IHDI ≥ 0.70 and ≤ 2.3 t/person (Albania)</div>
-            </div>
-          </div>
-
-          <aside class="callout">
-            <div class="callout__head">
-              <h2 class="callout__title">Methodology Notes: v1 (2023) to v2 (2026)</h2>
-              <a href="co2_consumption.html" class="mono-meta">View archived v1 →</a>
-            </div>
-            <ul>
-              <li><strong>Fixed country drops from v1:</strong> The 2023 version merged on country name strings and ran <code>dropna()</code> on a wide IHDI table before reshaping, which silently dropped Germany, Japan, Croatia, Russia, Vietnam, New Zealand, Portugal, and Indonesia. Strict ISO-3 joins in <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption/blob/main/v2/fetch_and_clean.py"><code>v2/fetch_and_clean.py</code></a> expand paired CO₂ and IHDI coverage from <strong>74 to 115 countries</strong>.</li>
-              <li><strong>Rolling trends past 2020:</strong> Replaced static 10-year averages with 3-year rolling averages (consumption CO₂ through 2024, territorial through 2025) and added post-Paris (2015-latest) decoupling metrics with recency checks.</li>
-              <li><strong>Updated 2026 climate context:</strong> The 2021 Oxfam/IEEP/SEI 2.3 t/person benchmark has tightened further. With the <em>Global Carbon Budget 2025</em> estimating roughly 170 GtCO₂ remaining for a 50% chance of 1.5°C from 2026 and UNEP's 2026 <em>Emissions Gap Report</em> pointing to unavoidable overshoot, both the 2.3 t line and a 3.0 t reference zone are shown for context.</li>
-              <li><strong>Within-country emissions inequality:</strong> Added World Inequality Database (WID) bottom-50% vs. top-10% footprints across 49 countries, alongside UNDP PHDI and Sustainable Development Index (SDI 2.0) comparisons.</li>
-              <li><strong>Interactive web charts:</strong> Replaced the external Tableau embed with static JSON-backed SVG charts.</li>
-            </ul>
-          </aside>
-
-          <p id="data-error" class="callout callout--archive" style="display: none;"></p>
+          <p class="v2-archive-link">
+            Looking for the 2023 Tableau capstone? <a href="co2_consumption.html">View archived v1.</a>
+          </p>
         </div>
+
+        <aside class="v2-changes-box" aria-label="What changed from v1 to v2">
+          <div class="v2-changes-box__head">
+            <h2 class="callout__title">What changed from v1 to v2</h2>
+            <span class="mono-meta">74 countries (v1) to 115 countries (v2)</span>
+          </div>
+          <div class="v2-changes-grid">
+            <div class="v2-change-item">
+              <h3>1. Extended past shocks</h3>
+              <p>
+                Adds OWID emissions through 2024-2025 and UNDP HDR 2026 indices through 2025, fixes ISO-3 join drops (74 to 115 countries), and replaces endpoint deltas with post-Paris slopes (2015+) and 3-year rolling averages so 2020 COVID lockdowns or 2026 energy-supply shocks do not distort trends.
+              </p>
+            </div>
+            <div class="v2-change-item">
+              <h3>2. Fixes the axis mismatch</h3>
+              <p>
+                Version 1 paired an inequality-adjusted wellbeing score (IHDI) with an unadjusted national CO2 average. Version 2 pairs IHDI with within-country greenhouse gas distributions from the World Inequality Database (WID).
+              </p>
+            </div>
+            <div class="v2-change-item">
+              <h3>3. Replaces the static 2.3 t line</h3>
+              <p>
+                Drops the dated 2021 Oxfam 2.3 tCO2/cap benchmark as a pass/fail gate in favor of optional reference toggles, Planetary pressures-adjusted HDI (PHDI), and distributional splits inside each country.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <div id="v2-data-error" class="v2-error-banner" role="alert" hidden></div>
+        <noscript>
+          <div class="v2-takeaway">
+            <strong>JavaScript is disabled:</strong> Interactive Plotly charts require JavaScript, while all verified headline figures and takeaways remain readable in the text below.
+          </div>
+        </noscript>
       </header>
 
-      <!-- Section 1 -->
-      <section style="padding: 1.5rem 0 1rem 0;">
-        <div class="measure">
-          <h2>1. Who lives well at a sustainable footprint?</h2>
+      <!-- Act 1 -->
+      <section class="v2-act" aria-labelledby="act1-heading">
+        <div class="v2-measure">
+          <p class="v2-act-label">Act 1 · The Country View</p>
+          <h2 id="act1-heading">What v1 asked, updated through 2024-2025</h2>
           <p>
-            Using <strong>consumption-based CO₂</strong> (adjusting territorial emissions for carbon embodied in imports and exports) prevents service economies from appearing cleaner simply by offshoring heavy industry. Pairing it with the <strong>Inequality-adjusted Human Development Index (IHDI)</strong> also sets a higher bar for wellbeing than GDP per capita.
+            Country averages used to tell most of the carbon story. Even on national terms, measuring <strong>consumption-based CO2 per capita</strong> (which adjusts territorial emissions for carbon embodied in imports and exports) alongside the <strong>Inequality-adjusted Human Development Index (IHDI)</strong> gives a far stricter test than territorial CO2 and GDP.
           </p>
           <p>
-            Even across the 115 countries in v2, almost none meet both criteria: only <strong>Albania</strong> (2.00 t/person, IHDI 0.764) sits at or below 2.3 t with IHDI ≥ 0.70. Widening the threshold to 3.0 t adds only <strong>Armenia</strong> (2.52 t, IHDI 0.732), with <strong>Costa Rica</strong> (2.94 t, IHDI 0.698) and <strong>Uruguay</strong> (3.20 t, IHDI 0.745) close behind. As in v1, subjective life satisfaction (World Happiness Cantril ladder) adds useful context: Costa Rica scores 7.44 and Uruguay 6.64, compared with 5.66 for Albania. Switching the color overlay to World Happiness highlights that split across all 115 countries, and the companion strip below zooms in on the 13 countries closest to the low-carbon, high-development corner.
+            Replacing v1's name-string merges with strict ISO-3 joins expands paired coverage from <strong>74 countries in v1 to 115 in v2</strong>, recovering major economies like Germany and Japan alongside Costa Rica, Croatia, Indonesia, New Zealand, Portugal, Russia, and Vietnam.
           </p>
         </div>
 
-        <figure class="chart-box">
-          <div class="chart-box__head">
+        <figure class="v2-chart-card">
+          <div class="v2-chart-head">
             <div>
-              <h3 class="chart-box__title">Consumption CO₂ per capita vs. Inequality-adjusted HDI</h3>
-              <p class="chart-box__sub">Latest 3-year rolling average (CO₂ through 2024; IHDI 2025; n = 115 countries)</p>
-            </div>
-            <div class="pill-group" role="group" aria-label="Filter by region">
-              <button type="button" class="filter-btn is-active" data-scatter-region="All">All</button>
-              <button type="button" class="filter-btn" data-scatter-region="Europe">Europe</button>
-              <button type="button" class="filter-btn" data-scatter-region="Americas">Americas</button>
-              <button type="button" class="filter-btn" data-scatter-region="Asia">Asia</button>
-              <button type="button" class="filter-btn" data-scatter-region="Africa">Africa</button>
-              <button type="button" class="filter-btn" data-scatter-region="Oceania">Oceania</button>
+              <h3 class="v2-chart-title">Consumption-based CO2 vs. Human Development (<span id="act1-title-metric">IHDI</span>)</h3>
+              <p class="v2-chart-sub">X: 3-year rolling consumption CO2 (tCO2/person/yr, fossil &amp; industry) · Size: population · Color: post-Paris CO2 slope</p>
             </div>
           </div>
 
-          <div class="chart-controls">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-              <span class="mono-meta">COLOR BY:</span>
-              <div class="pill-group" role="group" aria-label="Color scatter points by">
-                <button type="button" class="filter-btn is-active" data-scatter-color="region">Region</button>
-                <button type="button" class="filter-btn" data-scatter-color="happy">World Happiness</button>
+          <div class="v2-controls-row">
+            <div class="v2-control-group" role="group" aria-label="Select human development metric">
+              <span class="v2-control-label">Y Axis:</span>
+              <button type="button" class="v2-toggle-btn" data-act1-metric="ihdi" aria-pressed="true">IHDI</button>
+              <button type="button" class="v2-toggle-btn" data-act1-metric="hdi" aria-pressed="false">HDI</button>
+              <button type="button" class="v2-toggle-btn" data-act1-metric="phdi" aria-pressed="false">PHDI</button>
+            </div>
+
+            <div class="v2-control-group">
+              <label for="act1-year-slider" class="v2-control-label">Year:</label>
+              <div class="v2-slider-wrap">
+                <input type="range" id="act1-year-slider" min="2010" max="2024" step="1" value="2024" aria-label="Select year for country scatter plot" />
+                <output id="act1-year-val" class="v2-year-badge" for="act1-year-slider">2024</output>
               </div>
             </div>
-            <label style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="mono-meta">HIGHLIGHT:</span>
-              <select id="scatter-highlight" class="select-input">
-                <option value="">None (show key labels)</option>
-              </select>
-            </label>
+
+            <div class="v2-control-group">
+              <button type="button" id="act1-ref-toggle" class="v2-toggle-btn" aria-pressed="false">Reference lines: Off</button>
+            </div>
           </div>
 
-          <div id="scatter-legend" class="chart-legend" aria-live="polite"></div>
+          <div id="chart-act1-scatter" class="v2-plot v2-plot--scatter" role="img" aria-label="Scatter plot of consumption-based CO2 per capita versus human development index"></div>
 
-          <div class="svg-scroll">
-            <svg id="chart-scatter" viewBox="0 0 900 440" style="min-width: 640px; width: 100%; display: block;" role="img" aria-label="Scatter plot of Consumption CO2 vs IHDI"></svg>
-          </div>
-
-          <figcaption class="chart-box__foot">
-            <span>Sources: Our World in Data / Global Carbon Budget · UNDP HDR 2026 · OWID Cantril Ladder</span>
-            <span>Hover for figures · Click any country to inspect its trajectory below</span>
+          <figcaption class="v2-chart-foot">
+            <span>Sources: Our World in Data / Global Carbon Budget (consumption CO2 through 2024) · UNDP HDR 2026 (through 2025)</span>
+            <span>Switzerland (CHE) pinned for comparison · Hover any bubble for exact figures</span>
           </figcaption>
         </figure>
 
-        <figure class="chart-box">
-          <div class="chart-box__head">
+        <figure class="v2-chart-card">
+          <div class="v2-chart-head">
             <div>
-              <h3 class="chart-box__title">Near-Sustainable Frontier: Life Satisfaction Ranked</h3>
-              <p class="chart-box__sub">All countries with IHDI ≥ 0.68 and Consumption CO₂ ≤ 4.5 t/person (sorted by Cantril Ladder, 0-10)</p>
+              <h3 class="v2-chart-title">Post-Paris Trajectories: IHDI Gain vs. Consumption CO2 Slope (2015-latest)</h3>
+              <p class="v2-chart-sub">OLS linear trend in annual consumption CO2 (tCO2/cap/yr, 2015-2024) vs. IHDI change (2015-2025), colored by GDP decoupling class</p>
             </div>
-            <span id="frontier-meta" class="mono-meta" style="color: var(--accent);"></span>
           </div>
 
-          <div class="svg-scroll">
-            <svg id="chart-frontier" viewBox="0 0 900 440" style="min-width: 640px; width: 100%; display: block;" role="img" aria-label="Ranked World Happiness bar chart for near-sustainable countries"></svg>
+          <div id="chart-act1-slopes" class="v2-plot v2-plot--slopes" role="img" aria-label="Post-Paris decoupling quadrant comparing consumption CO2 slope and IHDI change"></div>
+
+          <figcaption class="v2-chart-foot">
+            <span>Note: GDP decoupling uses OWID GDP per capita (available through 2022, 2015-2022 window) · Absolute decoupling: GDP up and CO2 slope &lt; -0.02 t/cap/yr</span>
+          </figcaption>
+        </figure>
+
+        <div class="v2-measure v2-takeaway">
+          <p>
+            <strong>Key Act 1 findings:</strong> Across <strong>110 countries</strong> with post-Paris data for both series, <strong>52</strong> raised IHDI while maintaining a negative consumption CO2 slope (2015-2024), while <strong>56</strong> raised IHDI alongside a rising or flat slope (including <strong>40</strong> countries achieving absolute GDP decoupling and <strong>34</strong> relative decoupling across all 194 tracked nations). Steep post-Paris consumption reductions appear in <strong>Switzerland</strong> (13.17 t 3-yr avg, -0.74 t/cap/yr, IHDI 0.895), <strong>Norway</strong> (6.90 t, -0.42 t/cap/yr, IHDI 0.930), the <strong>United Kingdom</strong> (7.10 t, -0.23 t/cap/yr, IHDI 0.873), and the <strong>United States</strong> (15.79 t, -0.18 t/cap/yr, IHDI 0.824).
+          </p>
+          <p>
+            <strong>Shock guard (2020 and 2026):</strong> Global average CO2 per person dropped to <strong>4.45 t</strong> during 2020 COVID-19 lockdowns before rebounding to <strong>4.74 t</strong> by 2024-2025. Using 3-year rolling means and multi-year linear slopes prevents temporary lockdown dips or 2026 energy-supply shocks from distorting longer-term direction.
+          </p>
+        </div>
+      </section>
+
+      <!-- Act 2 -->
+      <section class="v2-act" aria-labelledby="act2-heading">
+        <div class="v2-measure">
+          <p class="v2-act-label">Act 2 · The Crack in the Dot</p>
+          <h2 id="act2-heading">Why national averages hide the real distribution</h2>
+          <p>
+            Version 1 had a structural asymmetry built into its two axes. On the vertical axis, <strong>IHDI</strong> penalized a country's human development score for internal inequality across health, education, and income. On the horizontal axis, <strong>consumption CO2 per capita</strong> assigned every resident in that country the exact same national average.
+          </p>
+          <p>
+            According to Lucas Chancel's Theil-index decomposition of global individual greenhouse gas emissions (<em>Nature Sustainability</em>, 2022), the geography of carbon inequality flipped between 1990 and 2019. In 1990, <strong>63%</strong> of global emissions inequality sat <em>between</em> countries and <strong>37%</strong> sat <em>within</em> countries. By 2019, <strong>63%</strong> sat <em>within</em> countries and only <strong>37%</strong> sat between them: the global bottom 50% emitted <strong>12%</strong> of total GHGs, the top 10% emitted <strong>48%</strong>, and the top 1% alone accounted for <strong>17%</strong>.
+          </p>
+        </div>
+
+        <figure class="v2-chart-card">
+          <div class="v2-chart-head">
+            <div>
+              <h3 class="v2-chart-title">Global Carbon Inequality Decomposition: 1990 vs. 2019</h3>
+              <p class="v2-chart-sub">Share of global individual GHG emissions inequality (Theil T-index) explained between vs. within countries</p>
+            </div>
           </div>
 
-          <figcaption class="chart-box__foot">
-            <span>Sources: OWID Cantril Ladder (2025) · OWID CO₂ (2024 3-yr avg) · UNDP HDR 2026</span>
-            <span>Click any bar to inspect its 2000-2025 trajectory in Section 2</span>
+          <div id="chart-act2-theil" class="v2-plot v2-plot--theil" role="img" aria-label="Stacked bar chart of global carbon inequality decomposition in 1990 versus 2019"></div>
+
+          <figcaption class="v2-chart-foot">
+            <span>Source: Chancel, L. (2022), Nature Sustainability, DOI 10.1038/s41893-022-00955-z</span>
+            <span>2019 modeled global GHG shares: Bottom 50% = 12% · Top 10% = 48% · Top 1% = 17%</span>
           </figcaption>
         </figure>
       </section>
 
-      <!-- Section 2 -->
-      <section style="padding: 1rem 0;">
-        <div class="measure">
-          <h2>2. Who is decoupling since Paris? (2015-latest)</h2>
+      <!-- Act 3 -->
+      <section class="v2-act" aria-labelledby="act3-heading">
+        <div class="v2-measure">
+          <p class="v2-act-label">Act 3 · Inside the Country</p>
+          <h2 id="act3-heading">Splitting the countries open</h2>
           <p>
-            Global per-capita CO₂ dipped to <strong>4.45 t</strong> in 2020 during COVID-19 lockdowns before returning to <strong>4.74 t</strong> by 2024-2025. To separate temporary pandemic drops from longer-term reductions, v2 measures post-Paris percentage changes on 3-year rolling averages alongside IHDI (or HDI) gains over the same period.
+            Replacing a single national dot with income-group percentiles from the World Inequality Database (WID, 2019) shows how wide the spread is inside both rich and emerging economies. In <strong>Switzerland</strong> (IHDI 0.895), the bottom 50% average <strong>9.88 tCO2e</strong> per person while the top 10% reach <strong>49.72 tCO2e</strong> (and the top 1% 181.51 tCO2e). In the <strong>United States</strong> (IHDI 0.824), the gap runs from <strong>12.11 tCO2e</strong> for the bottom 50% to <strong>61.04 tCO2e</strong> for the top 10%.
           </p>
           <p>
-            Among 110 countries meeting recency checks, <strong>59</strong> reduced consumption-based CO₂ per capita while raising IHDI, including European and OECD countries such as <strong>Switzerland</strong> (-31.8% to 13.17 t, IHDI +0.011), <strong>Norway</strong> (-33.9% to 6.89 t), <strong>Finland</strong> (-26.9% to 8.32 t), and the <strong>United Kingdom</strong> (-24.4% to 7.10 t). Over the same period, fast-growing Asian economies such as <strong>Vietnam</strong> (+54.1%) and <strong>Indonesia</strong> (+29.9%) saw footprints rise alongside human development gains, starting from much lower per-capita baselines.
+            The same split reframes emerging economies. <strong>China</strong>'s national average (8.02 tCO2e) sits well below <strong>Germany</strong>'s (11.25 tCO2e) and the <strong>United Kingdom</strong>'s (9.93 tCO2e), yet China's top 10% emit <strong>33.01 tCO2e</strong> per person, higher than the top 10% in Germany (31.08 tCO2e) or the UK (24.66 tCO2e), while China's bottom 50% average <strong>3.58 tCO2e</strong>.
           </p>
         </div>
 
-        <div class="chart-grid-2">
-          <figure class="chart-box" style="margin: 0;">
-            <div class="chart-box__head">
-              <div>
-                <h3 class="chart-box__title">Post-Paris Decoupling Quadrant</h3>
-                <p class="chart-box__sub">Consumption CO₂ change (%) vs. wellbeing gain (2015-latest)</p>
-              </div>
-              <div class="pill-group" role="group" aria-label="Choose development index">
-                <button type="button" class="filter-btn is-active" data-decouple-idx="ihdi">IHDI</button>
-                <button type="button" class="filter-btn" data-decouple-idx="hdi">HDI</button>
-              </div>
+        <figure class="v2-chart-card">
+          <div class="v2-chart-head">
+            <div>
+              <h3 class="v2-chart-title">Modeled Personal GHG Footprint by Income Group (15 Shortlisted Countries)</h3>
+              <p class="v2-chart-sub">Ordered by IHDI descending · tCO2e per person per year (WID 2019, consumption + investments)</p>
             </div>
-            <div class="svg-scroll">
-              <svg id="chart-decouple" viewBox="0 0 540 350" style="min-width: 440px; width: 100%; display: block;" role="img" aria-label="Post-Paris decoupling quadrant"></svg>
-            </div>
-            <figcaption class="chart-box__foot">
-              <span>Click any dot to load its 2000-2025 timeline →</span>
-            </figcaption>
-          </figure>
+          </div>
 
-          <figure class="chart-box" style="margin: 0;">
-            <div class="chart-box__head">
-              <div>
-                <h3 id="trajectory-title" class="chart-box__title">Country Trajectory Inspector</h3>
-                <p id="trajectory-meta" class="chart-box__sub">Select a country to compare consumption vs. territorial CO₂</p>
-              </div>
-              <label>
-                <select id="trajectory-select" class="select-input" aria-label="Select country trajectory"></select>
+          <div class="v2-controls-row">
+            <div class="v2-control-group" role="group" aria-label="Filter shortlisted countries by region">
+              <span class="v2-control-label">Region:</span>
+              <button type="button" class="v2-toggle-btn" data-act3-region="all" aria-pressed="true">All shortlisted</button>
+              <button type="button" class="v2-toggle-btn" data-act3-region="Europe" aria-pressed="false">Europe</button>
+              <button type="button" class="v2-toggle-btn" data-act3-region="Americas" aria-pressed="false">Americas</button>
+              <button type="button" class="v2-toggle-btn" data-act3-region="Asia &amp; Africa" aria-pressed="false">Asia &amp; Africa</button>
+            </div>
+
+            <div class="v2-control-group" role="group" aria-label="Choose axis scale">
+              <span class="v2-control-label">Scale:</span>
+              <button type="button" class="v2-toggle-btn" data-act3-scale="linear" aria-pressed="true">Linear</button>
+              <button type="button" class="v2-toggle-btn" data-act3-scale="log" aria-pressed="false">Log</button>
+            </div>
+
+            <div class="v2-control-group">
+              <label class="v2-check-label" for="act3-show-top1">
+                <input type="checkbox" id="act3-show-top1" />
+                <span>Show Top 1% (p99p100)</span>
               </label>
             </div>
-            <div class="svg-scroll">
-              <svg id="chart-trajectory" viewBox="0 0 500 310" style="min-width: 420px; width: 100%; display: block;" role="img" aria-label="Selected country emissions and IHDI trajectory"></svg>
+          </div>
+
+          <div id="chart-act3-dumbbells" class="v2-plot v2-plot--dumbbells" role="img" aria-label="Horizontal dumbbell chart of personal GHG footprints by income percentile across countries"></div>
+
+          <figcaption class="v2-chart-foot">
+            <span>Source: World Inequality Database (WID, variable lpfghg999i, 2019) · UNDP HDR 2026 (IHDI 2025)</span>
+            <span>Hover any country row for exact group values and Top 10% / Bottom 50% ratio</span>
+          </figcaption>
+        </figure>
+
+        <aside class="v2-methods-box" aria-label="WID modeling and unit note">
+          <strong>Methods &amp; unit note:</strong> WID distributional emissions are <strong>modeled</strong> from national income and wealth distributions combined with environmental input-output tables, not metered directly at the household level. Unlike Act 1's OWID series (fossil and industrial CO2 only, in tCO2/person), WID series report total personal greenhouse gas footprints (tCO2e/person) covering both household consumption and capital ownership.
+        </aside>
+      </section>
+
+      <!-- Act 4 -->
+      <section class="v2-act v2-act--last" aria-labelledby="act4-heading">
+        <div class="v2-measure">
+          <p class="v2-act-label">Act 4 · Consumption vs. Ownership</p>
+          <h2 id="act4-heading">Where the top decile's emissions come from, and why nations still count</h2>
+          <p>
+            Looking inside the national dot also separates two very different drivers of emissions: everyday consumption (heating, food, driving, flights) and emissions tied to private capital ownership (equities, real estate, and corporate assets). When ownership emissions are counted alongside consumption, concentration at the top rises sharply.
+          </p>
+        </div>
+
+        <div class="v2-act4a-grid">
+          <figure class="v2-chart-card">
+            <div class="v2-chart-head">
+              <div>
+                <h3 class="v2-chart-title">Global Emission Shares: Consumption vs. Capital Ownership</h3>
+                <p class="v2-chart-sub">Share of global emissions attributed to Top 10%, Middle 40% (implied residual), and Bottom 50%</p>
+              </div>
             </div>
-            <figcaption class="chart-box__foot">
-              <span>Left axis: tonnes CO₂/person · Right axis: IHDI / HDI (0.3-1.0)</span>
+
+            <div id="chart-act4-global" class="v2-plot v2-plot--global" role="img" aria-label="Grouped bar chart of global emission shares for consumption versus private-capital ownership"></div>
+
+            <figcaption class="v2-chart-foot">
+              <span>Source: World Inequality Report 2026, Ch. 6 ("Climate, a Capital Problem")</span>
             </figcaption>
           </figure>
-        </div>
-      </section>
 
-      <!-- Section 3 -->
-      <section style="padding: 1rem 0;">
-        <div class="measure">
-          <h2>3. Inside the national average: within-country carbon inequality</h2>
-          <p>
-            One limitation of v1 was pairing an <em>inequality-adjusted</em> wellbeing index (IHDI) with an <em>unadjusted</em> national average footprint. Adding personal carbon footprint distributions from the <strong>World Inequality Database (WID)</strong> across 49 countries shows how unevenly emissions are distributed inside each country.
-          </p>
-          <p>
-            In 2019 (the latest WID distributed carbon release), the top 10% in the <strong>United States</strong> emitted <strong>50.58 tCO₂</strong> per person, or 7.5 times the 6.72 t average of the bottom 50%. Even in <strong>Switzerland</strong>, where post-Paris consumption emissions declined, the top decile averaged <strong>34.98 tCO₂</strong> per person. By comparison, <strong>Albania</strong>'s top 10% averaged <strong>5.20 tCO₂</strong>.
-          </p>
+          <aside class="v2-stat-card" aria-label="Climate-driven income loss inequality">
+            <p class="v2-stat-card__eyebrow">Distributional Exposure</p>
+            <p class="v2-stat-card__num">~75%</p>
+            <p class="v2-stat-card__quote">
+              "Relative to income, the global bottom 50% absorb about 75% of climate-driven income losses."
+            </p>
+            <p class="v2-stat-card__source">World Inequality Report 2026, Ch. 6</p>
+          </aside>
         </div>
 
-        <figure class="chart-box">
-          <div class="chart-box__head">
+        <figure class="v2-chart-card">
+          <div class="v2-chart-head">
             <div>
-              <h3 class="chart-box__title">Personal Carbon Footprints: Bottom 50% vs. Mean vs. Top 10%</h3>
-              <p class="chart-box__sub">WID personal footprint including consumption and capital ownership (2019, 49 countries)</p>
-            </div>
-            <div class="pill-group" role="group" aria-label="WID preset">
-              <button type="button" class="filter-btn is-active" data-wid-preset="featured">Featured contrast</button>
-              <button type="button" class="filter-btn" data-wid-preset="widest">Top 14 overall</button>
-              <button type="button" class="filter-btn" data-wid-preset="Europe">Europe</button>
-              <button type="button" class="filter-btn" data-wid-preset="Americas">Americas</button>
-              <button type="button" class="filter-btn" data-wid-preset="Asia">Asia</button>
+              <h3 class="v2-chart-title">Top 10% Footprint Split: Consumption vs. Investment Ownership (WID 2019)</h3>
+              <p class="v2-chart-sub">Shortlisted countries, tCO2e per person per year for the top decile (lcfghg999i consumption + lifghg999i investments)</p>
             </div>
           </div>
 
-          <div class="chart-controls">
-            <label style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="mono-meta">SORT BY:</span>
-              <select id="wid-sort" class="select-input">
-                <option value="t10">Top 10% footprint</option>
-                <option value="ratio">Top-10% / Bottom-50% ratio</option>
-              </select>
-            </label>
-            <label style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="mono-meta">SCOPE:</span>
-              <select id="wid-gas" class="select-input">
-                <option value="co2">CO₂ only (lpfcar999i)</option>
-                <option value="ghg">All GHGs CO₂e (lpfghg999i)</option>
-              </select>
-            </label>
-          </div>
+          <div id="chart-act4-ci" class="v2-plot v2-plot--ci" role="img" aria-label="Stacked horizontal bar chart of top 10 percent GHG footprint split between consumption and investment across shortlisted countries"></div>
 
-          <div class="svg-scroll">
-            <svg id="chart-inequality" viewBox="0 0 900 380" style="min-width: 620px; width: 100%; display: block;" role="img" aria-label="Cleveland dumbbell chart of carbon inequality"></svg>
-          </div>
-
-          <figcaption class="chart-box__foot">
-            <span>Source: World Inequality Database (WID.world, Chancel et al.) · Labels show Top-10% footprint and Top-10%/Bottom-50% ratio</span>
+          <figcaption class="v2-chart-foot">
+            <span>Source: World Inequality Database (WID, variables lcfghg999i and lifghg999i, 2019)</span>
+            <span>Ownership share of Top 10% footprint ranges from 5.9% in Nigeria to 69.0% in China</span>
           </figcaption>
         </figure>
-      </section>
 
-      <!-- Section 4 -->
-      <section style="padding: 1rem 0 2rem 0;">
-        <div class="measure">
-          <h2>4. Composite indices: PHDI vs. SDI 2.0</h2>
+        <div class="v2-measure v2-takeaway">
           <p>
-            Recent sustainability frameworks discount human development directly for ecological overshoot, including UNDP's <strong>Planetary pressures-adjusted HDI (PHDI)</strong> and the <strong>Sustainable Development Index 2.0 (SDI-C / SDI-1850)</strong>. Because both already embed CO₂ and material footprint in their formulas, plotting either against CO₂ directly would count emissions twice. Comparing them against each other across 149 countries shows where the two frameworks agree and where stricter boundary penalties diverge.
-          </p>
-          <p>
-            Under SDI-C (2023), countries such as <strong>Uruguay</strong> (0.804), <strong>Costa Rica</strong> (0.796), <strong>Armenia</strong> (0.785), and <strong>Albania</strong> (0.783) score near the top, while high-footprint countries like the <strong>United States</strong> (HDI 0.940 to PHDI 0.689, SDI-C 0.088) and <strong>Switzerland</strong> (HDI 0.971 to PHDI 0.729, SDI-C 0.226) receive much larger ecological discounts.
+            <strong>How ownership expands the top decile:</strong> Across the 15 shortlisted countries, investment and asset ownership accounts for <strong>43.4%</strong> of the top 10%'s total GHG footprint in <strong>Switzerland</strong> (21.55 of 49.72 tCO2e), <strong>45.2%</strong> in the <strong>United States</strong> (27.59 of 61.04 tCO2e), <strong>51.2%</strong> in <strong>Sweden</strong> (12.77 of 24.97 tCO2e), and <strong>69.0%</strong> in <strong>China</strong> (22.78 of 33.01 tCO2e).
           </p>
         </div>
 
-        <figure class="chart-box">
-          <div class="chart-box__head">
-            <div>
-              <h3 class="chart-box__title">Composite Sustainability Indices: PHDI (2025) vs. SDI-C (2023)</h3>
-              <p class="chart-box__sub">n = 149 countries · Terracotta markers indicate HDI to PHDI penalty &gt; 0.14 points</p>
+        <aside class="v2-nuance-card" aria-label="Why country averages have not become irrelevant">
+          <h3>Why country averages haven't become irrelevant</h3>
+          <div class="v2-nuance-grid">
+            <div class="v2-nuance-item">
+              <h4>1. Absolute floors still differ sharply</h4>
+              <p>
+                Even low-income households in rich countries sit far above the global bottom 50%. The bottom half in the United States (12.11 tCO2e) or Switzerland (9.88 tCO2e) emits roughly nine to eleven times more per person than the bottom half in India (1.07 tCO2e) or Nigeria (0.88 tCO2e).
+              </p>
             </div>
-            <div class="pill-group" role="group" aria-label="Composite region filter">
-              <button type="button" class="filter-btn is-active" data-comp-region="All">All</button>
-              <button type="button" class="filter-btn" data-comp-region="Europe">Europe</button>
-              <button type="button" class="filter-btn" data-comp-region="Americas">Americas</button>
-              <button type="button" class="filter-btn" data-comp-region="Asia">Asia</button>
-              <button type="button" class="filter-btn" data-comp-region="Africa">Africa</button>
-              <button type="button" class="filter-btn" data-comp-region="Oceania">Oceania</button>
+            <div class="v2-nuance-item">
+              <h4>2. Historical responsibility is national</h4>
+              <p>
+                Cumulative emissions, industrial wealth, and vulnerability to climate damages remain heavily skewed between nations, which still anchors international climate finance and loss-and-damage negotiations.
+              </p>
+            </div>
+            <div class="v2-nuance-item">
+              <h4>3. Policy levers are national</h4>
+              <p>
+                Power grids, transit networks, building standards, and carbon pricing are enacted at the national level. Internal inequality makes flat carbon taxes politically fragile, which is why splitting the dot matters for policy design.
+              </p>
             </div>
           </div>
-
-          <div class="chart-controls">
-            <label style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="mono-meta">HIGHLIGHT:</span>
-              <select id="composite-highlight" class="select-input">
-                <option value="">None (show key labels)</option>
-              </select>
-            </label>
-            <span class="mono-meta">Hover for HDI to PHDI drop and SDI-1850 historical-equity score</span>
-          </div>
-
-          <div class="svg-scroll">
-            <svg id="chart-composite" viewBox="0 0 900 410" style="min-width: 620px; width: 100%; display: block;" role="img" aria-label="PHDI vs SDI 2.0 comparison"></svg>
-          </div>
-
-          <figcaption class="chart-box__foot">
-            <span>Sources: UNDP Human Development Report 2026 · Sustainable Development Index 2.0 (sustainabledevelopmentindex.org)</span>
-          </figcaption>
-        </figure>
+        </aside>
       </section>
 
-      <!-- Sources & Reproducibility -->
-      <section class="section-band--tight" style="border-top: 1px solid var(--rule); border-bottom: 0;">
-        <div class="measure">
-          <h2>Sources &amp; Reproducibility</h2>
+      <!-- Sources & Methods -->
+      <section class="v2-sources" aria-labelledby="sources-heading">
+        <div class="v2-measure">
+          <h2 id="sources-heading">Sources &amp; Methods</h2>
           <ul>
-            <li><strong>Emissions:</strong> Our World in Data / Global Carbon Budget (<a href="https://catalog.ourworldindata.org/emissions/owid_co2/owid_co2.csv"><code>owid_co2.csv</code></a>; territorial through 2025, consumption-based through 2024).</li>
-            <li><strong>Human Development:</strong> UNDP Human Development Report 2026, <em>Thriving Together</em> (<a href="https://hdr.undp.org/data-center/documentation-and-downloads">Composite Time Series</a>; HDI, IHDI, PHDI through 2025).</li>
-            <li><strong>Carbon Inequality:</strong> World Inequality Database (<a href="https://wid.world/bulk_download/">WID.world bulk CSVs</a>; personal CO₂ and GHG footprints by percentile through 2019).</li>
-            <li><strong>Composite Sustainability:</strong> Sustainable Development Index 2.0 (<a href="https://www.sustainabledevelopmentindex.org/time-series">SDI-C, SDI-1850, SDI-1970</a> through 2023).</li>
-            <li><strong>Subjective Wellbeing:</strong> World Happiness Report / Gallup World Poll via OWID (<a href="https://ourworldindata.org/grapher/happiness-cantril-ladder">Cantril Ladder</a> through 2025).</li>
+            <li>
+              <strong>Emissions &amp; GDP:</strong> Our World in Data / Global Carbon Budget (<a href="https://catalog.ourworldindata.org/emissions/owid_co2/owid_co2.csv"><code>owid_co2.csv</code></a>; territorial CO2 through <span id="meta-terr-yr">2025</span>, consumption-based CO2 through <span id="meta-cons-yr">2024</span>, Maddison/OWID GDP per capita through <span id="meta-gdp-yr">2022</span>).
+            </li>
+            <li>
+              <strong>Human Development:</strong> UNDP Human Development Report 2026 (<a href="https://hdr.undp.org/data-center/documentation-and-downloads">Composite Indices Time Series</a>; HDI, IHDI, and PHDI through <span id="meta-ihdi-yr">2025</span>).
+            </li>
+            <li>
+              <strong>Distributional Carbon &amp; Ownership Split:</strong> World Inequality Database (<a href="https://wid.world/data/">WID.world</a>, variables <code>lpfghg999i</code>, <code>lpfcar999i</code>, <code>lcfghg999i</code>, <code>lifghg999i</code> across 49 countries through <span id="meta-wid-yr">2019</span>).
+            </li>
+            <li>
+              <strong>Global Decomposition:</strong> Chancel, L. (2022), "Global carbon inequality over 1990-2019", <em>Nature Sustainability</em>, 5, 931-938 (<a href="https://doi.org/10.1038/s41893-022-00955-z">DOI 10.1038/s41893-022-00955-z</a>).
+            </li>
+            <li>
+              <strong>Ownership vs. Consumption Shares:</strong> World Inequality Report 2026, Chapter 6: "Climate, a Capital Problem" (<a href="https://wir2026.wid.world/www-site/uploads/2026/09/World_Inequality_Report_2026.pdf">WIR 2026 PDF</a>).
+            </li>
           </ul>
           <p class="mono-meta">
-            Cleaning script, CSV outputs, and coverage audit: <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption">github.com/tknoepfli/Python-Analysis-CO2-consumption</a>
+            Pipeline build date: <span id="meta-build-date">2026-12-19</span> · Reproducible Python script &amp; processed JSONs: <a href="https://github.com/tknoepfli/Python-Analysis-CO2-consumption">github.com/tknoepfli/Python-Analysis-CO2-consumption</a>
           </p>
         </div>
       </section>
+
     </article>
   </main>
 
@@ -339,7 +365,5 @@
     <span><a href="index.html">Home</a> · <a href="co2_consumption.html">Archived v1</a></span>
   </footer>
 
-  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
-  <script src="assets/js/co2_v2_charts.js"></script>
 </body>
 </html>
