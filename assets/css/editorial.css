@@ -662,6 +662,12 @@ code {
   transition: opacity 0.08s ease;
 }
 
+.chart-tooltip b,
+.chart-tooltip strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
 /* Legacy embeds / figures */
 .media-frame {
   background: var(--bg-surface);
