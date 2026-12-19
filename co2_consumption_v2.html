@@ -93,7 +93,7 @@
             Using <strong>consumption-based CO₂</strong> (adjusting territorial emissions for carbon embodied in imports and exports) prevents service economies from appearing cleaner simply by offshoring heavy industry. Pairing it with the <strong>Inequality-adjusted Human Development Index (IHDI)</strong> also sets a higher bar for wellbeing than GDP per capita.
           </p>
           <p>
-            Even across the 115 countries in v2, almost none meet both criteria: only <strong>Albania</strong> (2.00 t/person, IHDI 0.764) sits at or below 2.3 t with IHDI ≥ 0.70. Widening the threshold to 3.0 t adds only <strong>Armenia</strong> (2.52 t, IHDI 0.732), with <strong>Costa Rica</strong> (2.94 t, IHDI 0.698) and <strong>Uruguay</strong> (3.20 t, IHDI 0.745) close behind. As in v1, subjective life satisfaction (World Happiness Cantril ladder) adds useful context: Costa Rica scores 7.44 and Uruguay 6.64, compared with 5.66 for Albania. Including it as an optional toggle below keeps the full 115-country sample intact.
+            Even across the 115 countries in v2, almost none meet both criteria: only <strong>Albania</strong> (2.00 t/person, IHDI 0.764) sits at or below 2.3 t with IHDI ≥ 0.70. Widening the threshold to 3.0 t adds only <strong>Armenia</strong> (2.52 t, IHDI 0.732), with <strong>Costa Rica</strong> (2.94 t, IHDI 0.698) and <strong>Uruguay</strong> (3.20 t, IHDI 0.745) close behind. As in v1, subjective life satisfaction (World Happiness Cantril ladder) adds useful context: Costa Rica scores 7.44 and Uruguay 6.64, compared with 5.66 for Albania. Switching the color overlay to World Happiness highlights that split across all 115 countries, and the companion strip below zooms in on the 13 countries closest to the low-carbon, high-development corner.
           </p>
         </div>
 
@@ -114,17 +114,22 @@
           </div>
 
           <div class="chart-controls">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+              <span class="mono-meta">COLOR BY:</span>
+              <div class="pill-group" role="group" aria-label="Color scatter points by">
+                <button type="button" class="filter-btn is-active" data-scatter-color="region">Region</button>
+                <button type="button" class="filter-btn" data-scatter-color="happy">World Happiness</button>
+              </div>
+            </div>
             <label style="display: flex; align-items: center; gap: 0.5rem;">
               <span class="mono-meta">HIGHLIGHT:</span>
               <select id="scatter-highlight" class="select-input">
                 <option value="">None (show key labels)</option>
               </select>
             </label>
-            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-              <input id="toggle-happiness" type="checkbox" style="accent-color: var(--accent);" />
-              <span>Scale circle size by <strong>World Happiness</strong> (Cantril ladder)</span>
-            </label>
           </div>
+
+          <div id="scatter-legend" class="chart-legend" aria-live="polite"></div>
 
           <div class="svg-scroll">
             <svg id="chart-scatter" viewBox="0 0 900 440" style="min-width: 640px; width: 100%; display: block;" role="img" aria-label="Scatter plot of Consumption CO2 vs IHDI"></svg>
@@ -133,6 +138,25 @@
           <figcaption class="chart-box__foot">
             <span>Sources: Our World in Data / Global Carbon Budget · UNDP HDR 2026 · OWID Cantril Ladder</span>
             <span>Hover for figures · Click any country to inspect its trajectory below</span>
+          </figcaption>
+        </figure>
+
+        <figure class="chart-box">
+          <div class="chart-box__head">
+            <div>
+              <h3 class="chart-box__title">Near-Sustainable Frontier: Life Satisfaction Ranked</h3>
+              <p class="chart-box__sub">All countries with IHDI ≥ 0.68 and Consumption CO₂ ≤ 4.5 t/person (sorted by Cantril Ladder, 0-10)</p>
+            </div>
+            <span id="frontier-meta" class="mono-meta" style="color: var(--accent);"></span>
+          </div>
+
+          <div class="svg-scroll">
+            <svg id="chart-frontier" viewBox="0 0 900 440" style="min-width: 640px; width: 100%; display: block;" role="img" aria-label="Ranked World Happiness bar chart for near-sustainable countries"></svg>
+          </div>
+
+          <figcaption class="chart-box__foot">
+            <span>Sources: OWID Cantril Ladder (2025) · OWID CO₂ (2024 3-yr avg) · UNDP HDR 2026</span>
+            <span>Click any bar to inspect its 2000-2025 trajectory in Section 2</span>
           </figcaption>
         </figure>
       </section>

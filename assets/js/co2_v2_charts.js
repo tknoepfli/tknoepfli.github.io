@@ -20,12 +20,13 @@
   ];
 
   const LABEL_ALLOW = new Set([
-    "ALB", "ARM", "URY", "CRI", "CHE", "DEU", "GBR", "USA", "AUS", "CAN",
-    "JPN", "CHN", "IND", "BRA", "ZAF", "NGA", "NOR", "SGP", "QAT", "SAU",
+    "ALB", "ARM", "URY", "CRI", "FIN", "DNK", "CHE", "DEU", "GBR", "USA", "AUS",
+    "CAN", "JPN", "CHN", "IND", "BRA", "ZAF", "NGA", "NOR", "SGP", "QAT", "SAU",
   ]);
 
   let DATA = null;
   let activeRegion = "All";
+  let scatterColorMode = "region"; // 'region' | 'happy'
   let selectedTrailIso = "DEU";
   let decoupleIndex = "ihdi"; // 'ihdi' | 'hdi'
   let widPreset = "featured";   // 'featured' | 'widest' | 'Europe' | 'Americas' | 'Asia'
@@ -70,9 +71,44 @@
     return v === null || v === undefined ? "n/a" : Number(v).toFixed(d);
   }
 
-  function pointColor(c) {
-    if (c.cons_r3 !== null && c.cons_r3 >= 13) return REGION_COLORS.HighEmitter;
-    return REGION_COLORS[c.region] || "#5c6168";
+  function happyColor(h) {
+    if (h === null || h === undefined) return "none";
+    const t = Math.max(0, Math.min(1, (h - 3.5) / (7.6 - 3.5)));
+    let r, g, b;
+    if (t < 0.5) {
+      const k = t * 2;
+      r = Math.round(184 + (223 - 184) * k);
+      g = Math.round(74 + (211 - 74) * k);
+      b = Math.round(39 + (190 - 39) * k);
+    } else {
+      const k = (t - 0.5) * 2;
+      r = Math.round(223 + (18 - 223) * k);
+      g = Math.round(211 + (89 - 211) * k);
+      b = Math.round(190 + (94 - 190) * k);
+    }
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function renderScatterLegend() {
+    const el = document.getElementById("scatter-legend");
+    if (!el) return;
+    if (scatterColorMode === "happy") {
+      el.innerHTML = `
+        <div class="legend-group">
+          <span>Cantril Ladder:</span>
+          <span>3.5</span>
+          <span class="legend-ramp" aria-hidden="true"></span>
+          <span>7.6+</span>
+        </div>
+        <div class="legend-group">
+          <span class="legend-item"><span class="legend-dot legend-dot--hollow"></span>No data (Brunei)</span>
+        </div>`;
+      return;
+    }
+    const items = ["Europe", "Americas", "Asia", "Africa", "Oceania"]
+      .map((r) => `<span class="legend-item"><span class="legend-dot" style="background:${REGION_COLORS[r]};"></span>${r}</span>`)
+      .join("");
+    el.innerHTML = `<div class="legend-group">${items}</div><span>Hover any dot for exact values</span>`;
   }
 
   // ---------------- CHART 1: Consumption CO2 vs IHDI ----------------
@@ -80,9 +116,9 @@
     const svg = document.getElementById("chart-scatter");
     if (!svg || !DATA) return;
     svg.innerHTML = "";
+    renderScatterLegend();
 
     const highlightIso = document.getElementById("scatter-highlight")?.value || "";
-    const showHappy = document.getElementById("toggle-happiness")?.checked || false;
 
     const pts = DATA.countries.filter(
       (c) => c.cons_r3 !== null && c.ihdi !== null
@@ -185,24 +221,34 @@
 
       const cx = x(c.ihdi);
       const cy = y(c.cons_r3);
-      const rBase = showHappy && c.happy !== null
-        ? Math.max(3.5, (c.happy - 3.0) * 2.5)
-        : 5;
-      const r = isHigh ? rBase + 2.5 : rBase;
-      const color = pointColor(c);
+      const r = isHigh ? 7.5 : 5.4;
+
+      let fill = REGION_COLORS[c.region] || "#5c6168";
+      let stroke = "#ffffff";
+      let sw = 1.1;
+      if (scatterColorMode === "happy") {
+        fill = happyColor(c.happy);
+        stroke = c.happy === null ? "#5c6168" : "#1a1d21";
+        sw = c.happy === null ? 1.3 : 0.6;
+      }
+      if (isHigh) {
+        stroke = "#1a1d21";
+        sw = 2.3;
+      }
 
       const g = svgEl("g", { style: "cursor: pointer;" });
       g.appendChild(svgEl("circle", {
         cx, cy, r,
-        fill: color,
-        "fill-opacity": dimmed ? "0.13" : "0.82",
-        stroke: isHigh ? "#1a1d21" : "#ffffff",
-        "stroke-width": isHigh ? "2.2" : "1.1",
+        fill,
+        "fill-opacity": fill === "none" ? "0" : (dimmed ? "0.14" : "0.88"),
+        stroke,
+        "stroke-opacity": dimmed ? "0.25" : "0.95",
+        "stroke-width": sw,
       }));
 
       if ((!dimmed && LABEL_ALLOW.has(c.iso)) || isHigh) {
-        const leftAnchor = ["ALB", "CRI", "CHE", "NOR", "ARM", "GBR"].includes(c.iso);
-        const yOffsets = { CHE: -7, DEU: -6, NOR: 12, GBR: 4, ARM: -6, ALB: 4, URY: 12, CRI: 4 };
+        const leftAnchor = ["ALB", "CRI", "CHE", "ARM", "GBR", "DEU"].includes(c.iso);
+        const yOffsets = { CHE: -7, DEU: -7, FIN: -5, DNK: 10, NOR: 4, GBR: 4, ARM: -7, ALB: 8, URY: -6, CRI: 4 };
         g.appendChild(svgEl("text", {
           x: cx + (leftAnchor ? -8 : 8),
           y: cy + (yOffsets[c.iso] ?? 4),
@@ -230,6 +276,121 @@
         selectedTrailIso = c.iso;
         const sel = document.getElementById("trajectory-select");
         if (sel) sel.value = c.iso;
+        renderTrajectory();
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  // ---------------- CHART 1B: Near-Sustainable Frontier Strip ----------------
+  function renderFrontier() {
+    const svg = document.getElementById("chart-frontier");
+    if (!svg || !DATA) return;
+    svg.innerHTML = "";
+
+    const sampleHappy = DATA.countries
+      .filter((c) => c.cons_r3 !== null && c.ihdi !== null && c.happy !== null)
+      .map((c) => c.happy)
+      .sort((a, b) => a - b);
+    const mid = Math.floor(sampleHappy.length / 2);
+    const globalMedian = sampleHappy.length % 2
+      ? sampleHappy[mid]
+      : (sampleHappy[mid - 1] + sampleHappy[mid]) / 2;
+
+    const nordics = DATA.countries.filter((c) => ["FIN", "DNK", "SWE", "NOR"].includes(c.iso) && c.happy !== null);
+    const nordicAvg = nordics.reduce((acc, c) => acc + c.happy, 0) / nordics.length;
+
+    const frontier = DATA.countries
+      .filter((c) => c.ihdi !== null && c.ihdi >= 0.68 && c.cons_r3 !== null && c.cons_r3 <= 4.5 && c.happy !== null)
+      .sort((a, b) => b.happy - a.happy);
+
+    const metaEl = document.getElementById("frontier-meta");
+    if (metaEl) {
+      metaEl.textContent = `n = ${frontier.length} · Sample median ${globalMedian.toFixed(2)} · Nordic avg ${nordicAvg.toFixed(2)}`;
+    }
+
+    const W = 900;
+    const rowH = 29;
+    const m = { top: 38, right: 225, bottom: 42, left: 135 };
+    const H = m.top + m.bottom + frontier.length * rowH;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const iw = W - m.left - m.right;
+    const x = (v) => m.left + (v / 8.5) * iw;
+
+    [
+      { val: globalMedian, label: `Sample median (${globalMedian.toFixed(2)})`, col: "#5c6168", anchor: "end", dx: -6 },
+      { val: nordicAvg, label: `Nordic avg (${nordicAvg.toFixed(2)})`, col: "#1b5e63", anchor: "start", dx: 6 },
+    ].forEach((ref) => {
+      const px = x(ref.val);
+      svg.appendChild(svgEl("line", {
+        x1: px, y1: m.top - 6, x2: px, y2: H - m.bottom,
+        stroke: ref.col, "stroke-dasharray": "3,3", "stroke-width": "1.1",
+      }));
+      svg.appendChild(svgEl("text", {
+        x: px + ref.dx, y: 17, "text-anchor": ref.anchor, fill: ref.col,
+        "font-size": "12", "font-family": "IBM Plex Mono, monospace",
+      }, ref.label));
+    });
+
+    [0, 2, 4, 6, 8].forEach((v) => {
+      const px = x(v);
+      svg.appendChild(svgEl("line", {
+        x1: px, y1: m.top, x2: px, y2: H - m.bottom,
+        stroke: v === 0 ? "#1a1d21" : "#f2efe9",
+      }));
+      svg.appendChild(svgEl("text", {
+        x: px, y: H - m.bottom + 18, "text-anchor": "middle",
+        fill: "#5c6168", "font-size": "12", "font-family": "IBM Plex Mono, monospace",
+      }, v));
+    });
+
+    svg.appendChild(svgEl("text", {
+      x: m.left + iw / 2, y: H - 6, "text-anchor": "middle",
+      fill: "#1a1d21", "font-size": "12", "font-family": "IBM Plex Mono, monospace",
+    }, "World Happiness (Cantril Ladder, 0-10)"));
+
+    frontier.forEach((c, idx) => {
+      const cy = m.top + rowH * (idx + 0.5);
+      const barW = x(c.happy) - x(0);
+      const g = svgEl("g", { style: "cursor: pointer;" });
+      const emph = ["CRI", "URY", "ALB", "ARM"].includes(c.iso);
+
+      g.appendChild(svgEl("text", {
+        x: m.left - 10, y: cy + 4, "text-anchor": "end",
+        fill: "#1a1d21", "font-size": "12.5",
+        "font-weight": emph ? "600" : "400",
+        "font-family": "IBM Plex Sans, sans-serif",
+      }, c.name));
+
+      g.appendChild(svgEl("rect", {
+        x: x(0), y: cy - 7, width: barW, height: 14,
+        fill: happyColor(c.happy), "fill-opacity": "0.9",
+        stroke: "#1a1d21", "stroke-width": "0.45",
+      }));
+
+      g.appendChild(svgEl("text", {
+        x: x(c.happy) + 9, y: cy + 4, fill: "#1a1d21",
+        "font-size": "12", "font-family": "IBM Plex Mono, monospace",
+      }, `${c.happy.toFixed(2)} (${c.cons_r3.toFixed(2)}t | IHDI ${c.ihdi.toFixed(2)})`));
+
+      g.addEventListener("mousemove", (e) => {
+        showTip(e, `
+          <div style="font-weight:600;margin-bottom:4px;">${c.name} <span style="color:#a3a8ae;font-family:IBM Plex Mono,monospace;">(${c.region})</span></div>
+          <div style="font-family:IBM Plex Mono,monospace;">
+            <div>Happiness (${c.hap_yr}): <b>${c.happy.toFixed(2)} / 10</b></div>
+            <div>Consumption CO₂: <b>${c.cons_r3.toFixed(2)} t</b> (${c.cons_yr})</div>
+            <div>IHDI (${c.ihdi_yr}): <b>${c.ihdi.toFixed(3)}</b></div>
+            <div style="color:#9fd3d6;margin-top:3px;">Click bar to inspect trajectory ↓</div>
+          </div>
+        `);
+      });
+      g.addEventListener("mouseleave", hideTip);
+      g.addEventListener("click", () => {
+        selectedTrailIso = c.iso;
+        const sel = document.getElementById("trajectory-select");
+        if (sel) sel.value = c.iso;
+        renderDecouple();
         renderTrajectory();
       });
       svg.appendChild(g);
@@ -770,7 +931,15 @@
       compSel.addEventListener("change", renderComposite);
     }
 
-    document.getElementById("toggle-happiness")?.addEventListener("change", renderScatter);
+    document.querySelectorAll("[data-scatter-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scatterColorMode = btn.getAttribute("data-scatter-color");
+        document.querySelectorAll("[data-scatter-color]").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderScatter();
+      });
+    });
 
     document.querySelectorAll("[data-scatter-region]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -831,6 +1000,7 @@
       DATA = json;
       initControls();
       renderScatter();
+      renderFrontier();
       renderDecouple();
       renderTrajectory();
       renderInequality();

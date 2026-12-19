@@ -529,6 +529,51 @@ code {
   font-size: 0.84rem;
 }
 
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot--hollow {
+  border: 1.5px solid var(--ink-muted);
+  background: transparent;
+}
+
+.legend-ramp {
+  display: inline-block;
+  width: 140px;
+  height: 10px;
+  border: 1px solid var(--rule-strong);
+  background: linear-gradient(to right, #b84a27, #dfd3be, #12595e);
+}
+
 .pill-group {
   display: flex;
   flex-wrap: wrap;
