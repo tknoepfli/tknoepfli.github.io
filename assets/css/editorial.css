@@ -121,12 +121,14 @@ code {
 .container {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .container {
-    padding: 0 2.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
@@ -168,7 +170,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 0;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 .site-brand {
@@ -693,7 +696,8 @@ code {
 }
 
 .site-footer {
-  padding: 2rem 0 3rem 0;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
